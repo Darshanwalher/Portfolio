@@ -1,9 +1,12 @@
+import TextReveal from "@/components/TextReveal";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className="flex h-[300vh] w-full flex-col items-center justify-between p-24">
-      <h1 className="text-3xl font-bold">My Portfolio</h1>
+    <main className="h-[300vh] bg-[#010101] w-full">
+      <TextReveal className="text-[3rem] text-white">
+        Darshan Walher
+      </TextReveal>
     </main>
   );
 }
