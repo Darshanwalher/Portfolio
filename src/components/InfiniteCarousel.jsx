@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import CarouselCard from "./CarouselCard";
 import gsap from "@/libs/gsap";
 
+// ORIGINAL file, unchanged
 const CARD_W = 400;
 const CARD_H = 520;
 const SCALE = 1.35;

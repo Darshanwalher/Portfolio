@@ -29,9 +29,11 @@ const TextReveal = forwardRef(
     const wrapperRef = useRef(null);
     const tlRef = useRef(null);
 
+    // CHANGED: play/reverse accept an optional speed multiplier, so the card
+    // can clear the label quickly on leave (e.g. reverse(1.8)).
     useImperativeHandle(ref, () => ({
-      play: () => tlRef.current?.play(),
-      reverse: () => tlRef.current?.reverse(),
+      play: (speed = 1) => tlRef.current?.timeScale(speed).play(),
+      reverse: (speed = 1) => tlRef.current?.timeScale(speed).reverse(),
       reset: () => tlRef.current?.pause(0),
     }));
 
