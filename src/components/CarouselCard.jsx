@@ -3,8 +3,8 @@ import gsap from "@/libs/gsap";
 import TextReveal from "./TextReveal";
 
 // ---- ORIGINAL sizes and hover motion (unchanged) ----
-const CARD_W = 400;
-const CARD_H = 520;
+const CARD_W = 300;
+const CARD_H = 420;
 const SCALE = 1.35;
 
 // ---- NEW text reveal behaviour (the only thing changed) ----

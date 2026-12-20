@@ -3,8 +3,8 @@ import CarouselCard from "./CarouselCard";
 import gsap from "@/libs/gsap";
 
 // ORIGINAL file, unchanged
-const CARD_W = 400;
-const CARD_H = 520;
+const CARD_W = 300;
+const CARD_H = 420;
 const SCALE = 1.35;
 const CARD_GAP = 27;
 

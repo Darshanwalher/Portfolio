@@ -23,22 +23,45 @@ const TextReveal = forwardRef(
       ease = "expo.out",
       skew = 6, // degrees, gives each line a "swung up" feel
       blur = 6, // px, set 0 to disable
+      autoSplit = true,
     },
     ref,
   ) => {
     const wrapperRef = useRef(null);
     const tlRef = useRef(null);
+    const initRef = useRef(null);
+    const intentRef = useRef(trigger === "mount" ? "play" : "paused");
+    const speedRef = useRef(1);
+    const completedRef = useRef(false);
 
     // CHANGED: play/reverse accept an optional speed multiplier, so the card
     // can clear the label quickly on leave (e.g. reverse(1.8)).
     useImperativeHandle(ref, () => ({
-      play: (speed = 1) => tlRef.current?.timeScale(speed).play(),
-      reverse: (speed = 1) => tlRef.current?.timeScale(speed).reverse(),
-      reset: () => tlRef.current?.pause(0),
+      play: (speed = 1) => {
+        intentRef.current = "play";
+        speedRef.current = speed;
+        if (!tlRef.current && initRef.current) {
+          initRef.current();
+          return;
+        }
+        tlRef.current?.timeScale(speed).play();
+      },
+      reverse: (speed = 1) => {
+        intentRef.current = "reverse";
+        speedRef.current = speed;
+        completedRef.current = false;
+        tlRef.current?.timeScale(speed).reverse();
+      },
+      reset: () => {
+        intentRef.current = "paused";
+        speedRef.current = 1;
+        completedRef.current = false;
+        tlRef.current?.pause(0);
+      },
     }));
 
     useGSAP(
-      () => {
+      (_, contextSafe) => {
         const el = wrapperRef.current;
         if (!el) return;
 
@@ -51,32 +74,39 @@ const TextReveal = forwardRef(
         const each =
           stagger ?? (splitBy === "chars" ? 0.018 : splitBy === "words" ? 0.05 : 0.1);
 
-        let started = false;
+        intentRef.current = trigger === "mount" ? "play" : "paused";
+        speedRef.current = 1;
+        completedRef.current = false;
 
-        // autoSplit waits for fonts and re-splits on resize, so line breaks stay correct.
-        const split = SplitText.create(el, {
-          type: TYPES[splitBy],
-          // Each line gets its own clipping mask, so text rises out of a
-          // hidden "slot" instead of the whole block clipping at the edge.
-          mask: splitBy === "chars" ? "lines" : splitBy,
-          autoSplit: true,
-          onSplit(self) {
-            gsap.set(el, { visibility: "visible" });
+        let split;
+        let cancelled = false;
+        let fallbackTimer;
 
-            const tween = gsap.fromTo(
-              self[splitBy],
-              {
-                yPercent: 120,
+        const initSplit = contextSafe(() => {
+          if (cancelled || !el || split) return;
+
+          // autoSplit waits for fonts and re-splits on resize, so line breaks stay correct.
+          split = SplitText.create(el, {
+            type: TYPES[splitBy],
+            // Each line gets its own clipping mask, so text rises out of a
+            // hidden "slot" instead of the whole block clipping at the edge.
+            mask: splitBy === "chars" ? "lines" : splitBy,
+            autoSplit,
+            onSplit(self) {
+              gsap.set(el, { visibility: "visible" });
+
+              const fromVars = {
+                yPercent: 110,
                 skewY: skew,
                 opacity: 0,
-                filter: blur ? `blur(${blur}px)` : "none",
                 transformOrigin: "0% 100%",
-              },
-              {
+                willChange: blur ? "transform, opacity, filter" : "transform, opacity",
+              };
+
+              const toVars = {
                 yPercent: 0,
                 skewY: 0,
                 opacity: 1,
-                filter: blur ? "blur(0px)" : "none",
                 duration,
                 delay,
                 ease,
@@ -84,41 +114,86 @@ const TextReveal = forwardRef(
                 paused: true,
                 force3D: true,
                 onComplete: () => {
-                  // Drop the filter so text renders crisp afterwards.
-                  gsap.set(self[splitBy], { clearProps: "filter,willChange" });
+                  completedRef.current = true;
+                  // Drop compositor hints / filter so text renders crisp afterwards.
+                  gsap.set(self[splitBy], {
+                    clearProps: blur ? "filter,willChange" : "willChange",
+                  });
                 },
-              },
-            );
+              };
 
-            tlRef.current = tween;
+              if (blur) {
+                fromVars.filter = `blur(${blur}px)`;
+                toVars.filter = "blur(0px)";
+              }
 
-            if (trigger === "mount" && !started) {
-              started = true;
-              tween.play();
-            }
+              const tween = gsap.fromTo(self[splitBy], fromVars, toVars);
 
-            // Returned animation is reverted and its progress restored on re-split.
-            return tween;
-          },
+              tlRef.current = tween;
+
+              // Preserve playback state across SplitText re-splits (e.g. font load / resize)
+              // so the text never gets stuck paused at opacity: 0 on reload.
+              if (completedRef.current && intentRef.current === "play") {
+                tween.progress(1);
+              } else if (intentRef.current === "play") {
+                tween.timeScale(speedRef.current).play();
+              } else if (intentRef.current === "reverse") {
+                tween.timeScale(speedRef.current).reverse();
+              }
+
+              // Returned animation is reverted and its progress restored on re-split.
+              return tween;
+            },
+          });
         });
+
+        initRef.current = initSplit;
+
+        // Defer manual reveals until first play() so dozens of hidden card labels
+        // don't split and re-split on initial page load.
+        if (trigger === "manual") {
+          // Initialize lazily when play() is called.
+        } else if (
+          trigger === "mount" &&
+          document.fonts &&
+          document.fonts.status !== "loaded"
+        ) {
+          let started = false;
+          const runOnce = () => {
+            if (started || cancelled) return;
+            started = true;
+            clearTimeout(fallbackTimer);
+            initSplit();
+          };
+          document.fonts.ready.then(runOnce);
+          fallbackTimer = setTimeout(runOnce, 300);
+        } else {
+          initSplit();
+        }
 
         if (trigger === "scroll") {
           ScrollTrigger.create({
             trigger: el,
             start: scrollStart,
             once: true,
-            onEnter: () => tlRef.current?.play(),
+            onEnter: () => {
+              intentRef.current = "play";
+              tlRef.current?.play();
+            },
           });
         }
 
         return () => {
+          cancelled = true;
+          initRef.current = null;
+          clearTimeout(fallbackTimer);
           tlRef.current?.kill();
-          split.revert();
+          split?.revert();
         };
       },
       {
         scope: wrapperRef,
-        dependencies: [splitBy, trigger, stagger, duration, delay, skew, blur],
+        dependencies: [splitBy, trigger, stagger, duration, delay, skew, blur, autoSplit],
       },
     );
 
