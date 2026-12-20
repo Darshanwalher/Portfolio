@@ -1,12 +1,17 @@
+"use client";
+
+import InfiniteCarousel from "@/components/InfiniteCarousel";
 import TextReveal from "@/components/TextReveal";
-import Image from "next/image";
+import { projects } from "@/data/projects";
+import { useRef } from "react";
+
 
 export default function Home() {
+  
+
   return (
-    <main className="h-[300vh] bg-[#010101] w-full">
-      <TextReveal className="text-[3rem] text-white">
-        Darshan Walher
-      </TextReveal>
+    <main className="h-screen flex items-start w-full">
+      <InfiniteCarousel projects={projects} />
     </main>
   );
 }
