@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 const LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -67,9 +67,9 @@ const Navbar = () => {
 
   // Track which section is in view (needs id="home", id="about", id="contact")
   useEffect(() => {
-    const sections = LINKS.map((l) => document.querySelector(l.href)).filter(
-      Boolean
-    );
+    const sections = LINKS.filter((l) => l.href.startsWith("#"))
+  .map((l) => document.querySelector(l.href))
+  .filter(Boolean);
     if (!sections.length) return;
 
     const observer = new IntersectionObserver(
@@ -150,31 +150,57 @@ const Navbar = () => {
           className="pointer-events-auto relative flex gap-10"
           onMouseLeave={() => setHovered(null)}
         >
-          {LINKS.map(({ label, href }, i) => (
-            <a
-              key={href}
-              href={href}
-              ref={(el) => {
-                linkRefs.current[href] = el;
-              }}
-              aria-current={active === href ? "true" : undefined}
-              onMouseEnter={() => setHovered(href)}
-              onFocus={() => setHovered(href)}
-              onBlur={() => setHovered(null)}
-              className={`rounded-sm py-1 transition-opacity duration-300 motion-reduce:transition-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current ${
-                target === href ? "opacity-100" : "opacity-50"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <h3
-                  className="nav-reveal text-[1.25rem] font-medium tracking-tight"
-                  style={{ animationDelay: `${0.05 + i * 0.05}s` }}
-                >
-                  {label}
-                </h3>
-              </div>
-            </a>
-          ))}
+          {LINKS.map(({ label, href }, i) => {
+            const chars = label.split("");
+            return (
+              <a
+                key={href}
+                href={href}
+                ref={(el) => {
+                  linkRefs.current[href] = el;
+                }}
+                aria-label={label}
+                aria-current={active === href ? "true" : undefined}
+                onMouseEnter={() => setHovered(href)}
+                onFocus={() => setHovered(href)}
+                onBlur={() => setHovered(null)}
+                className={`group rounded-sm py-1 transition-opacity duration-300 motion-reduce:transition-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current ${
+                  target === href ? "opacity-100" : "opacity-50"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <h3
+                    aria-hidden="true"
+                    className="nav-reveal nav-split text-[1.25rem] font-medium tracking-tight"
+                    style={{ animationDelay: `${0.05 + i * 0.05}s` }}
+                  >
+                    <span className="nav-split-layer nav-split-layer--base">
+                      {chars.map((char, ci) => (
+                        <span
+                          key={ci}
+                          className="nav-split-char"
+                          style={{ transitionDelay: `${ci * 24}ms` }}
+                        >
+                          {char}
+                        </span>
+                      ))}
+                    </span>
+                    <span className="nav-split-layer nav-split-layer--clone">
+                      {chars.map((char, ci) => (
+                        <span
+                          key={ci}
+                          className="nav-split-char"
+                          style={{ transitionDelay: `${ci * 24}ms` }}
+                        >
+                          {char}
+                        </span>
+                      ))}
+                    </span>
+                  </h3>
+                </div>
+              </a>
+            );
+          })}
 
           {/* Sliding underline */}
           <span

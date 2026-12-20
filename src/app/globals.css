@@ -58,3 +58,61 @@ html.lenis body {
     will-change: auto;
   }
 }
+
+.nav-split {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.nav-split-layer {
+  display: block;
+}
+
+.nav-split-layer--clone {
+  position: absolute;
+  inset: 0;
+}
+
+.nav-split-char {
+  display: inline-block;
+  white-space: pre;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-split-layer--base .nav-split-char {
+  transform: translate3d(0, 0, 0);
+}
+
+.nav-split-layer--clone .nav-split-char {
+  transform: translate3d(0, 110%, 0);
+}
+
+.group:hover .nav-split-char,
+.group:focus-visible .nav-split-char {
+  will-change: transform;
+}
+
+.group:hover .nav-split-layer--base .nav-split-char,
+.group:focus-visible .nav-split-layer--base .nav-split-char {
+  transform: translate3d(0, -110%, 0);
+}
+
+.group:hover .nav-split-layer--clone .nav-split-char,
+.group:focus-visible .nav-split-layer--clone .nav-split-char {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-split-char {
+    transition: none;
+  }
+  .nav-split-layer--clone {
+    display: none;
+  }
+  .group:hover .nav-split-layer--base .nav-split-char,
+  .group:focus-visible .nav-split-layer--base .nav-split-char {
+    transform: none;
+  }
+}
