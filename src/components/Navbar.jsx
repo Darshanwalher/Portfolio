@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import useViewTransition from "@/hooks/useViewTransition";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 const LINKS = [
   { label: "Home", href: "/" },
@@ -10,8 +13,20 @@ const LINKS = [
 
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
+function PathnameSync({ onChange }) {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    onChange(pathname);
+  }, [pathname, onChange]);
+
+  return null;
+}
+
 const Navbar = () => {
+  const { navigateTo } = useViewTransition();
   const [hidden, setHidden] = useState(false);
+  const [pathname, setPathname] = useState(LINKS[0].href);
   const [active, setActive] = useState(LINKS[0].href);
   const [hovered, setHovered] = useState(null);
   const [indicator, setIndicator] = useState({
@@ -24,6 +39,42 @@ const Navbar = () => {
   const linkRefs = useRef({});
   const progressRef = useRef(null);
   const lastY = useRef(0);
+
+  const handlePathnameChange = useCallback((nextPath) => {
+    setPathname(nextPath);
+    setHidden(false);
+    const match = LINKS.find(
+      (l) => !l.href.startsWith("#") && l.href === nextPath
+    );
+    if (match) {
+      setActive(match.href);
+    } else if (nextPath?.startsWith("/project")) {
+      setActive("/");
+    }
+  }, []);
+
+  const handleNavClick = (e, href) => {
+    if (href.startsWith("#")) return;
+    // Allow normal browser behavior for new-tab / modified clicks
+    if (
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      e.button !== 0
+    ) {
+      return;
+    }
+    e.preventDefault();
+
+    if (pathname === href) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    setActive(href);
+    navigateTo(href);
+  };
 
   // Scroll progress + hide on scroll down / reveal on scroll up
   useEffect(() => {
@@ -116,6 +167,10 @@ const Navbar = () => {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <PathnameSync onChange={handlePathnameChange} />
+      </Suspense>
+
       {/* Scroll progress hairline */}
       <div
         aria-hidden="true"
@@ -133,9 +188,10 @@ const Navbar = () => {
           hidden ? "-translate-y-full" : "translate-y-0"
         }`}
       >
-        <a
-          href="#home"
-          aria-label="Darshan Walher, back to top"
+        <Link
+          href="/"
+          onClick={(e) => handleNavClick(e, "/")}
+          aria-label="Darshan Walher, go home"
           className="pointer-events-auto rounded-sm focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current"
         >
           <div className="overflow-hidden">
@@ -143,7 +199,7 @@ const Navbar = () => {
               DARSHAN WALHER
             </h3>
           </div>
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary"
@@ -152,13 +208,16 @@ const Navbar = () => {
         >
           {LINKS.map(({ label, href }, i) => {
             const chars = label.split("");
+            const isHash = href.startsWith("#");
+            const LinkTag = isHash ? "a" : Link;
             return (
-              <a
+              <LinkTag
                 key={href}
                 href={href}
                 ref={(el) => {
                   linkRefs.current[href] = el;
                 }}
+                onClick={(e) => handleNavClick(e, href)}
                 aria-label={label}
                 aria-current={active === href ? "true" : undefined}
                 onMouseEnter={() => setHovered(href)}
@@ -198,7 +257,7 @@ const Navbar = () => {
                     </span>
                   </h3>
                 </div>
-              </a>
+              </LinkTag>
             );
           })}
 
