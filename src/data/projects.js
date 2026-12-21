@@ -8,34 +8,32 @@ export const projects = [
     category: "Full-Stack Web App",
     year: "2026",
     role: "Full-Stack Development, UI Design",
-    description:
-      "A multi-vendor streetwear marketplace where sellers list apparel with per-variant stock and pricing, and buyers browse, filter and check out with Razorpay in a dark, editorial storefront.",
-    longDescription:
-      "Snitch is built on React 19, Redux Toolkit and Tailwind CSS v4 on the front end, with an Express 5 and MongoDB (Mongoose) REST API behind it. Sellers manage products with size and colour variants, each with its own price, stock and images, uploaded straight to the ImageKit CDN. Buyers get search and filtering, a stock-aware cart, and both cart checkout and Buy Now flows. Payments run through Razorpay with server-side HMAC signature verification. Stock is deducted atomically per item, and a compensating rollback restores it if any item fails mid-order. Authentication uses HTTP-only JWT cookies, Google OAuth, OTP password recovery with a 10-minute TTL, role-based access for buyers and sellers, and rate limiting. Order confirmations go to buyers and itemised alerts to sellers through the Gmail API. The app ships as a single deployment on Render, with Express serving the compiled React build.",
+    description: "A streetwear marketplace where every size and colour has its own story: stock, price and images.",
+    longDescription: "Streetwear is never just a T-shirt. It comes in a size, a colour and a drop you don't want to miss. Snitch was imagined as a shared marketplace where sellers could bring their apparel and buyers could explore it through a dark, editorial storefront.\n\nA seller lists a piece with all its size and colour variants. A buyer searches, filters and finds the one, then adds it to the cart or goes straight to Buy Now and pays through Razorpay. The story ends well on both sides: the buyer gets a confirmation and the seller gets an itemised alert.\n\nBehind the curtain, React 19 talks to an Express 5 and MongoDB API. Stock is deducted atomically, and if any item fails, the whole deduction is rolled back. Payment signatures are verified on the server, while JWT cookies, Google OAuth, OTP recovery and rate limiting stand guard over every account.",
     coverImage: "https://images.unsplash.com/photo-1453133451515-5ff7c1d0d63c?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1453133451515-5ff7c1d0d63c?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["React", "Node.js", "MongoDB", "Razorpay"],
+    tags: [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Razorpay"
+    ],
     stack: [
       "React 19",
       "Redux Toolkit",
-      "Tailwind CSS v4",
-      "Vite",
+      "Tailwind CSS",
       "Express 5",
-      "MongoDB Atlas",
-      "Mongoose",
-      "Razorpay",
-      "ImageKit",
-      "Passport.js",
-      "Jest",
+      "MongoDB",
+      "Razorpay"
     ],
     liveUrl: "https://snitch-trend.onrender.com",
-    githubUrl: "https://github.com/Darshanwalher/Snitch",
+    githubUrl: "https://github.com/Darshanwalher/Snitch"
   },
   {
     id: 2,
@@ -46,40 +44,40 @@ export const projects = [
     category: "AI Developer Platform",
     year: "2026",
     role: "Full-Stack Development (Team of Four)",
-    description:
-      "An AI platform that turns a GitHub repository into an interactive architecture map, an auto-generated wiki, semantic code Q&A and a real-time team chat with a built-in AI co-pilot.",
-    longDescription:
-      "Dionysus removes the friction of onboarding onto a large codebase. Connect a public or private repository through GitHub OAuth and it is cloned, analysed, chunked and embedded into Pinecone, then used to build everything else. The architecture view groups the code into layered clusters with annotated data-flow edges, and a blast-radius mode highlights upstream callers and downstream dependents when you click a component. A file-level dependency graph flags circular imports, while a schema view parses Mongoose and Prisma models into an ER diagram with missing-index warnings. Gemini generates a five-chapter DeepWiki and answers questions with code citations through a RAG pipeline. AssemblyAI transcribes uploaded meeting audio and extracts engineering action items. Teams chat over WebSockets in per-repository rooms, where mentioning @dionysus brings the AI into the thread and #file mentions link to code. A repository health score from 0 to 100 comes with a radar chart and quick-fix cards. The animated landing page adapts to GPU performance and battery state. The platform is built with React, Redux Toolkit, Tailwind CSS v4, React Flow, Mermaid and Monaco on the front end, and Node.js, Express and MongoDB on the back end.",
+    description: "Connect a GitHub repository and watch an unfamiliar codebase turn into a map you can talk to.",
+    longDescription: "Joining a large codebase can feel like landing in a new city at night, with no map and no one to ask. Our team of four set out to build that map.\n\nThe journey begins when you connect a repository. You can walk through its architecture, read a wiki that writes itself, and ask questions that come back with citations pointing to the code. Stuck in a team discussion? Call @dionysus into the chat.\n\nBeneath the streets, the code is chunked and embedded into Pinecone, and Gemini answers through a RAG pipeline. AssemblyAI turns meeting audio into action items, WebSockets bring the rooms to life, and dependency views raise a flag when imports run in circles.",
     coverImage: "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["AI", "RAG", "React", "Node.js"],
+    tags: [
+      "AI",
+      "RAG",
+      "React",
+      "Node.js"
+    ],
     stack: [
       "React 19",
-      "Vite",
-      "Redux Toolkit",
-      "Tailwind CSS v4",
-      "React Flow",
-      "Mermaid",
-      "Monaco Editor",
-      "GSAP",
-      "Framer Motion",
+      "Node.js",
       "Express",
       "MongoDB",
-      "WebSocket",
       "Google Gemini",
       "Pinecone",
-      "AssemblyAI",
-      "Cloudinary",
+      "WebSocket",
+      "React Flow"
     ],
     liveUrl: "",
     githubUrl: "",
-    team: ["Darshan Walher", "Fiza Shaikh", "Omkar Pande", "Tanaya Mote"],
+    team: [
+      "Darshan Walher",
+      "Fiza Shaikh",
+      "Omkar Pande",
+      "Tanaya Mote"
+    ]
   },
   {
     id: 3,
@@ -90,39 +88,32 @@ export const projects = [
     category: "SaaS Web App",
     year: "2026",
     role: "Full-Stack Development, UI Design",
-    description:
-      "A no-code automation platform where users drag triggers and actions onto a visual canvas, connect Google Drive, Slack, Discord and Notion, and publish workflows that move work between their apps.",
-    longDescription:
-      "Fuzzie is a Zapier-style automation builder created with Next.js 16, React 19 and TypeScript. Users sign in with Clerk, which syncs each account into a PostgreSQL database through a webhook, with Prisma 7 as the data layer. Third-party apps are linked through OAuth flows for Discord webhooks, Slack bots and Notion workspaces, while Google Drive access comes from the user's Google login. The workflow editor is a React Flow canvas where triggers and actions are dragged in and wired together with connection rules, such as one trigger per flow and one outgoing edge per node. A resizable side panel handles each node's settings: the account connection, Slack channel selection, and message or page templates that can include details from a Drive file. Each action can be test-fired, so a Discord message, Slack post or Notion page is sent straight from the editor. Flows are saved to the database and can be published or unpublished, and a Drive activity listener can be started from the Drive node. Profile pictures upload through Uploadcare. The marketing site features a scroll-driven dashboard preview, a parallax product wall, a logo marquee and 3D pricing cards built with Framer Motion, with light and dark themes throughout.",
+    description: "Drag, connect, publish: a no-code canvas that moves work between your apps.",
+    longDescription: "Copy this, paste that, notify the team, repeat. Fuzzie began with a wish to hand those chores between Google Drive, Slack, Discord and Notion to a workflow, without writing any code.\n\nYou start with a blank canvas. Drag in a trigger, add the actions, and draw the lines between them. Set up each step, give it a test run, and when it behaves, publish it.\n\nUnder the canvas, a React Flow editor makes sure the connections follow the rules. Clerk handles sign-in and syncs users to PostgreSQL through a webhook, Prisma 7 looks after the data, and OAuth links your Slack, Discord and Notion accounts.",
     coverImage: "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["Next.js", "Automation", "TypeScript", "PostgreSQL"],
+    tags: [
+      "Next.js",
+      "Automation",
+      "TypeScript",
+      "PostgreSQL"
+    ],
     stack: [
       "Next.js 16",
-      "React 19",
       "TypeScript",
-      "Tailwind CSS v4",
-      "shadcn/ui",
-      "React Flow",
-      "Zustand",
-      "Framer Motion",
-      "Clerk",
-      "Prisma 7",
       "PostgreSQL",
-      "Google Drive API",
-      "Slack API",
-      "Discord",
-      "Notion API",
-      "Uploadcare",
+      "Prisma 7",
+      "Clerk",
+      "React Flow"
     ],
     liveUrl: "",
-    githubUrl: "",
+    githubUrl: ""
   },
   {
     id: 4,
@@ -133,33 +124,32 @@ export const projects = [
     category: "AI Web App",
     year: "2026",
     role: "Full-Stack Development, UI Design",
-    description:
-      "A resume builder that walks users through an eight-step wizard, uses Google Gemini to write experience, project and summary text, and scores the finished resume for ATS compatibility.",
-    longDescription:
-      "AI Resume Builder is a Next.js 16 App Router app with React 19, TypeScript, Tailwind CSS 4 and MongoDB. Users register and log in with JWT sessions in HttpOnly cookies and bcrypt-hashed passwords, then manage several resumes from a dashboard where they can rename and delete them. Each resume is built in an eight-step wizard covering personal info, education, experience, projects, skills, achievements, an AI summary and a final preview, and progress auto-saves on every step change. Gemini is wired into the wizard: it writes work-experience and project descriptions from a role and tech stack, suggests skills for a job title, drafts a professional summary, and returns an ATS score with strengths, improvements and recommendations. The preview step renders a true A4 page in three templates (Minimalist, Modern Blue and Corporate) and exports to PDF through the browser print pipeline. The interface is fully custom, with no component library, and has a dark and light theme that loads without a flash. The sign-in screens use a blueprint-style design with viewfinder corner brackets and a monospace status readout.",
+    description: "From a blank page to an ATS-scored resume in eight guided steps.",
+    longDescription: "Few things are as intimidating as a blank page with your own name at the top. AI Resume Builder turns that big task into small, friendly steps, with AI there to help you find the words.\n\nAn eight-step wizard walks beside you and auto-saves as you go. Gemini drafts your descriptions and summary, suggests skills and returns an ATS score. When your story reads right, pick one of three templates and export it to PDF.\n\nBehind the wizard are Next.js 16 and MongoDB, JWT sessions in HttpOnly cookies and bcrypt-hashed passwords. A true A4 preview prints through the browser, all inside a fully custom light and dark interface.",
     coverImage: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["Next.js", "AI", "Gemini", "MongoDB"],
+    tags: [
+      "Next.js",
+      "AI",
+      "Gemini",
+      "MongoDB"
+    ],
     stack: [
       "Next.js 16",
-      "React 19",
       "TypeScript",
-      "Tailwind CSS 4",
+      "Tailwind CSS",
       "MongoDB",
-      "Mongoose",
       "Google Gemini",
-      "JWT",
-      "bcrypt",
-      "Axios",
+      "JWT"
     ],
     liveUrl: "https://resume-builder-chi-flame.vercel.app/",
-    githubUrl: "",
+    githubUrl: ""
   },
   {
     id: 5,
@@ -170,31 +160,30 @@ export const projects = [
     category: "AI Backend Service",
     year: "2026",
     role: "Backend Development",
-    description:
-      "A TypeScript backend that stores cat breed profiles, recommends breeds by lifestyle, and exposes the same recommendations to AI clients through a Model Context Protocol server.",
-    longDescription:
-      "Tiny Cats is two services in one repo. The first is an Express 5 REST API on MongoDB, organised as controllers, services and models, with endpoints to create, list, fetch and regex-search breeds and to filter them by kids-friendly and apartment-friendly preferences. It adds two AI endpoints on Google Gemini 2.5 Flash: a freeform prompt route and a consultation route that pulls matching breeds from the database and prompts Gemini to rank the top five with match scores, pros and cons, and a final recommendation. The second service is a standalone MCP server built with the official SDK and Zod-validated schemas. It registers a recommend_cats tool and a get_all_cats tool that call back into the REST API. The backend also acts as an MCP client: it spawns the server over stdio, calls the tool programmatically, and passes the result to Gemini for a final answer. The README includes request-flow diagrams for all three paths.",
+    description: "Finding the right cat for your lifestyle, for people and AI clients alike.",
+    longDescription: "Every home has its own rhythm, and not every cat dances to it. Tiny Cats was built to match cat breeds to the way people actually live, and to let AI clients ask for the same advice.\n\nMaybe you have children, or a cosy apartment. Filter the breeds to suit, or request a consultation and meet your top five, each with a match score, pros and cons.\n\nBehind the matchmaking, an Express 5 and MongoDB API works with Gemini 2.5 Flash. A separate MCP server offers the recommendation tools with Zod-validated schemas, and the backend can also call on it as an MCP client.",
     coverImage: "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["MCP", "TypeScript", "Gemini", "Express"],
+    tags: [
+      "MCP",
+      "TypeScript",
+      "Gemini",
+      "Express"
+    ],
     stack: [
       "TypeScript",
-      "Node.js",
       "Express 5",
       "MongoDB",
-      "Mongoose",
       "Google Gemini",
-      "Model Context Protocol",
-      "Zod",
-      "Axios",
+      "Model Context Protocol"
     ],
     liveUrl: "",
-    githubUrl: "",
+    githubUrl: ""
   },
   {
     id: 6,
@@ -205,30 +194,29 @@ export const projects = [
     category: "AI Web App",
     year: "2026",
     role: "Full-Stack Development",
-    description:
-      "A two-pane web app where you paste code and get back a structured senior-engineer review covering bad patterns, issues, a refactored fix and a summary of improvements.",
-    longDescription:
-      "AI Code Reviewer pairs a React 19 and Vite front end with an Express backend that calls Google Gemini. The left pane is a code editor with live Prism syntax highlighting, and the right pane renders the review as Markdown with highlighted code blocks. The backend sets a detailed system instruction that casts Gemini as a reviewer with seven years of experience, with a focus on code quality, performance, security flaws such as injection, XSS and CSRF, DRY and SOLID principles, scalability and test coverage. Every answer follows a fixed shape: the problem code, a list of issues, a recommended fix, and the improvements it brings. The interface handles loading with an animated thinking state and shows a friendly message if the request fails. It is deployed on Render, with Express serving the built front end and the API from one app.",
+    description: "Paste your code and get the kind of review a senior engineer would write.",
+    longDescription: "You've written the code. It runs. But a quiet voice asks, \"Would a senior engineer approve?\" AI Code Reviewer puts that second opinion just one paste away.\n\nDrop your code into the left pane. On the right, the review unfolds: the problem, the issues, a recommended fix and the improvements it brings.\n\nBehind the panes, React 19 and Express call Google Gemini, instructed to review like an engineer with seven years of experience who watches for security flaws, performance and clean design. A single Render app serves it all.",
     coverImage: "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["React", "AI", "Gemini", "Node.js"],
+    tags: [
+      "React",
+      "AI",
+      "Gemini",
+      "Node.js"
+    ],
     stack: [
       "React 19",
       "Vite",
       "Express",
-      "Google Gemini",
-      "react-markdown",
-      "Prism.js",
-      "highlight.js",
-      "Axios",
+      "Google Gemini"
     ],
     liveUrl: "https://code-reviewer-1-n39t.onrender.com",
-    githubUrl: "",
+    githubUrl: ""
   },
   {
     id: 7,
@@ -239,36 +227,34 @@ export const projects = [
     category: "Cloud Platform",
     year: "2026",
     role: "Full-Stack Development, Cloud Infrastructure",
-    description:
-      "A cloud IDE that spins up isolated React sandboxes on Kubernetes, with a live preview, a real terminal and an AI agent that writes and edits frontend code.",
-    longDescription:
-      "CodeSpaces is a microservices platform built with React 19, Node.js and Express 5, running on AWS EKS. Each sandbox is a multi-container Kubernetes pod with a Vite dev server, a Socket.IO agent for terminal and file operations, and a sync agent that persists the workspace to AWS S3. A LangGraph ReAct agent powered by Mistral Large lists, reads and updates project files, streaming its progress over SSE. Redis TTL keys and keyspace events clean up idle sandboxes, and a router service proxies wildcard subdomains to the right pod. Authentication uses Google OAuth and email/password with JWT cookies, while RabbitMQ drives login email notifications.",
+    description: "A coding workspace in the cloud, with a live preview, real terminal and AI agent.",
+    longDescription: "Imagine opening a browser and finding a workshop already waiting for you: your own isolated React workspace, with an AI teammate at the bench.\n\nEvery sandbox comes with a live preview and a real terminal. Ask the agent for help and it reads and edits your frontend files, streaming its progress so you can follow along.\n\nBehind the workshop door, each sandbox is a multi-container Kubernetes pod on AWS EKS, with files synced to S3. LangGraph and Mistral Large drive the agent, Redis expiry tidies away idle sandboxes, and RabbitMQ delivers the login emails.",
     coverImage: "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["React", "Kubernetes", "AWS", "LangGraph"],
+    tags: [
+      "React",
+      "Kubernetes",
+      "AWS",
+      "LangGraph"
+    ],
     stack: [
       "React 19",
-      "Redux Toolkit",
-      "Tailwind CSS v4",
       "Node.js",
-      "Express 5",
-      "LangGraph",
-      "Mistral AI",
       "Kubernetes (EKS)",
       "Docker",
-      "MongoDB",
+      "AWS S3",
       "Redis",
       "RabbitMQ",
-      "AWS S3",
+      "LangGraph"
     ],
-    liveUrl: "", // TODO
-    githubUrl: "", // TODO
+    liveUrl: "",
+    githubUrl: ""
   },
   {
     id: 8,
@@ -279,31 +265,30 @@ export const projects = [
     category: "Progressive Web App",
     year: "2026",
     role: "Front-End Development, UI Design",
-    description:
-      "An installable, offline-ready task manager with subtasks, priorities, smart due dates and light and dark themes.",
-    longDescription:
-      "TaskFlow is a Progressive Web App built with React 19, Vite and Tailwind CSS v4, using Radix UI primitives. Users can organise tasks by priority, category and tags, break them into subtasks, pin important items, and search, filter and sort the list. Data stays in the browser through localStorage, with JSON export and import for backups. A Workbox service worker caches the app for offline use, and it can be installed on desktop and mobile.",
+    description: "A task manager that installs like an app and keeps working offline.",
+    longDescription: "The train enters a tunnel, the signal drops, and you still need to know what's next. TaskFlow was made on a simple belief: your to-do list should be there even when your connection is not.\n\nSet priorities and due dates, break big jobs into subtasks and pin what matters most. When the list grows, search or filter your way to the right task.\n\nUnder the hood are React 19 and Radix UI. Your data lives in localStorage with JSON backup, and a Workbox service worker keeps the app going offline.",
     coverImage: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["React", "PWA", "Tailwind CSS", "Vite"],
+    tags: [
+      "React",
+      "PWA",
+      "Tailwind CSS",
+      "Vite"
+    ],
     stack: [
       "React 19",
       "Vite",
-      "Tailwind CSS v4",
-      "Radix UI",
-      "vite-plugin-pwa",
-      "Workbox",
-      "Lucide React",
-      "Canvas Confetti",
+      "Tailwind CSS",
+      "Workbox"
     ],
     liveUrl: "https://pwa-progressive-web-app.vercel.app/",
-    githubUrl: "https://github.com/Darshanwalher/PWA---Progressive-Web-App",
+    githubUrl: "https://github.com/Darshanwalher/PWA---Progressive-Web-App"
   },
   {
     id: 9,
@@ -312,23 +297,32 @@ export const projects = [
     title: "Spotify Recommender",
     subtitle: "Music Recommendation System",
     category: "Machine Learning Web App",
-    year: "2025", // TODO: confirm
+    year: "2025",
     role: "Machine Learning, App Development",
-    description:
-      "A content-based music recommender that suggests similar songs from audio features, with album art and track details from Spotify.",
-    longDescription:
-      "Built with Python and Streamlit, the app uses a K-Nearest Neighbors model from Scikit-learn to find songs with similar audio characteristics such as danceability, energy, tempo, acousticness and valence. Pick a song and it returns up to 10 recommendations, enriched through the Spotify Web API with cover art, artist, album, popularity, links and audio previews where available.",
+    description: "Pick one song you love and discover others that sound like it.",
+    longDescription: "You know the moment: a song ends and you wish the next one felt just like it. Spotify Recommender starts with one track you love and follows where it leads.\n\nChoose your song and discover up to 10 similar ones, complete with cover art, artist details and previews where available.\n\nBehind the music, a K-Nearest Neighbors model compares danceability, energy, tempo and other audio features, while the Spotify Web API fills in the details.",
     coverImage: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["Python", "Streamlit", "Machine Learning", "Spotify API"],
-    stack: ["Python", "Streamlit", "Scikit-learn", "Pandas", "Spotipy", "Pickle"],
+    tags: [
+      "Python",
+      "Streamlit",
+      "Machine Learning",
+      "Spotify API"
+    ],
+    stack: [
+      "Python",
+      "Streamlit",
+      "Scikit-learn",
+      "Pandas",
+      "Spotify API"
+    ],
     liveUrl: "https://spotify-song-recommendation-system.onrender.com",
-    githubUrl: "", // TODO
+    githubUrl: ""
   },
   {
     id: 10,
@@ -337,33 +331,32 @@ export const projects = [
     title: "WhatsApp Chat Analyzer",
     subtitle: "Chat Insights Dashboard",
     category: "Data Analytics Web App",
-    year: "2025", // TODO: confirm
+    year: "2025",
     role: "Data Analysis, App Development",
-    description:
-      "A dashboard that turns an exported WhatsApp chat into timelines, activity patterns, word and emoji insights and sentiment analysis.",
-    longDescription:
-      "Built with Python and Streamlit, the analyzer accepts .txt or .zip chat exports and parses them into a Pandas DataFrame using regular expressions, including multi-line messages. It shows message, word, media and link counts, monthly and daily timelines, the most active days, months and participants, word clouds and emoji usage. It also covers TextBlob sentiment scoring, message length distribution, repeated messages and activity streaks, with light and dark themes.",
+    description: "Every group chat has a story. This dashboard reads it back to you.",
+    longDescription: "Somewhere between the good mornings, the inside jokes and the late-night debates, every chat keeps a diary. It just looks like a wall of text.\n\nUpload a .txt or .zip export and the story appears: timelines, the liveliest people and busiest days, favourite emojis, word clouds, streaks and the mood of the conversation.\n\nBehind the pages, regular expressions parse the messages, even the multi-line ones, into Pandas, and TextBlob scores the sentiment.",
     coverImage: "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["Python", "Streamlit", "Pandas", "NLP"],
+    tags: [
+      "Python",
+      "Streamlit",
+      "Pandas",
+      "NLP"
+    ],
     stack: [
       "Python",
       "Streamlit",
       "Pandas",
-      "Matplotlib",
-      "Seaborn",
-      "NLTK",
-      "TextBlob",
-      "WordCloud",
+      "TextBlob"
     ],
     liveUrl: "https://whatsapp-data-insights.onrender.com/",
-    githubUrl: "", // TODO
+    githubUrl: ""
   },
   {
     id: 11,
@@ -374,34 +367,33 @@ export const projects = [
     category: "AI Web App",
     year: "2026",
     role: "Full-Stack Development, UI Design",
-    description:
-      "A real-time arena where Mistral and Cohere solve the same coding problem side by side, and Google Gemini judges, scores and explains the winner.",
-    longDescription:
-      "AI Battle Arena pairs a React 19 and Tailwind CSS 4 front end with an Express 5 and TypeScript back end. A submitted problem is sent to Mistral and Cohere in parallel, and both solutions appear in side-by-side cards as soon as they are ready. Gemini then returns a structured, Zod-validated verdict with a score out of 10 and reasoning for each. Socket.IO pushes every stage of the battle to the browser, while a LangGraph solve-and-judge pipeline is also exposed through a REST endpoint. The warm dark interface includes Markdown rendering, syntax-highlighted code with one-click copy, loading skeletons and prompt suggestions.",
+    description: "Two models, one coding problem, and an AI judge to call the winner.",
+    longDescription: "One coding problem. Two contenders. One judge. Instead of guessing which model would solve it better, AI Battle Arena puts them side by side and lets them show you.\n\nSubmit your challenge and watch Mistral and Cohere step up with their answers. Then Gemini delivers the verdict, with scores out of 10 and the reasoning behind them.\n\nBackstage, both models run in parallel, Zod validates the verdict and Socket.IO streams each stage of the match. A LangGraph pipeline is also available over REST.",
     coverImage: "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["AI", "LangGraph", "TypeScript", "Socket.IO"],
+    tags: [
+      "AI",
+      "LangGraph",
+      "TypeScript",
+      "Socket.IO"
+    ],
     stack: [
       "React 19",
-      "Vite",
-      "Tailwind CSS 4",
       "TypeScript",
       "Express 5",
       "Socket.IO",
-      "LangChain",
       "LangGraph",
-      "Mistral AI",
-      "Cohere",
       "Google Gemini",
-      "Zod",
+      "Mistral AI",
+      "Cohere"
     ],
     liveUrl: "",
-    githubUrl: "",
+    githubUrl: ""
   },
   {
     id: 12,
@@ -412,481 +404,31 @@ export const projects = [
     category: "AI Web App",
     year: "2026",
     role: "Full-Stack Development, UI Design",
-    description:
-      "A Perplexity-inspired chat app where an AI agent searches the web when it needs current information, with saved conversation threads and email-verified accounts.",
-    longDescription:
-      "This full-stack app uses React 19, Redux Toolkit and Tailwind CSS on the front end, with Express 5 and MongoDB behind it. A LangChain agent running on Google Gemini answers questions using the thread's history and calls Tavily search when it needs up-to-date information. Mistral generates a short title for each new conversation. Users register, verify their email through the Gmail API and sign in with JWT cookie sessions. Threads can be reopened or deleted, answers render as Markdown, and the layout adapts to mobile with a slide-out sidebar. It is deployed on Render, with Express serving the built front end.",
+    description: "Ask a question, and the agent searches the web when it needs fresh answers.",
+    longDescription: "Curiosity rarely stops at one question, and some answers are too fresh for a model to already know. This Perplexity-inspired chat was built to go and look.\n\nAsk something, follow the thread wherever it leads, and come back to it later. Each saved conversation gets its own short title, on desktop or mobile.\n\nBehind the conversation, a LangChain agent on Gemini calls Tavily when it needs current information, Mistral writes the titles, and accounts are secured with Gmail verification and JWT cookie sessions.",
     coverImage: "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
     heroImage: "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
       "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80"
     ],
-    tags: ["AI Agent", "React", "Node.js", "MongoDB"],
+    tags: [
+      "AI Agent",
+      "React",
+      "Node.js",
+      "MongoDB"
+    ],
     stack: [
       "React 19",
-      "Redux Toolkit",
-      "Tailwind CSS 4",
       "Express 5",
       "MongoDB",
-      "Mongoose",
       "LangChain",
       "Google Gemini",
-      "Mistral AI",
-      "Tavily",
-      "JWT",
-      "Gmail API",
+      "Tavily"
     ],
     liveUrl: "https://perolexity.onrender.com",
-    githubUrl: "",
-  },
+    githubUrl: ""
+  }
 ];
-
-
-// export const projects = [
-//   {
-//     id: 1,
-//     slug: "snitch",
-//     number: "01",
-//     title: "Snitch",
-//     subtitle: "Streetwear Marketplace",
-//     category: "Full-Stack Web App",
-//     year: "2026",
-//     role: "Full-Stack Development, UI Design",
-//     description:
-//       "A multi-vendor streetwear marketplace where sellers list apparel with per-variant stock and pricing, and buyers browse, filter and check out with Razorpay in a dark, editorial storefront.",
-//     longDescription:
-//       "Snitch is built on React 19, Redux Toolkit and Tailwind CSS v4 on the front end, with an Express 5 and MongoDB (Mongoose) REST API behind it. Sellers manage products with size and colour variants, each with its own price, stock and images, uploaded straight to the ImageKit CDN. Buyers get search and filtering, a stock-aware cart, and both cart checkout and Buy Now flows. Payments run through Razorpay with server-side HMAC signature verification. Stock is deducted atomically per item, and a compensating rollback restores it if any item fails mid-order. Authentication uses HTTP-only JWT cookies, Google OAuth, OTP password recovery with a 10-minute TTL, role-based access for buyers and sellers, and rate limiting. Order confirmations go to buyers and itemised alerts to sellers through the Gmail API. The app ships as a single deployment on Render, with Express serving the compiled React build.",
-//     coverImage: "/projects/snitch/cover.png",
-//     heroImage: "/projects/snitch/hero.png",
-//     gallery: [
-//       "/projects/snitch/home.png",
-//       "/projects/snitch/product.png",
-//       "/projects/snitch/cart.png",
-//       "/projects/snitch/seller-dashboard.png",
-//     ],
-//     tags: ["React", "Node.js", "MongoDB", "Razorpay"],
-//     stack: [
-//       "React 19",
-//       "Redux Toolkit",
-//       "Tailwind CSS v4",
-//       "Vite",
-//       "Express 5",
-//       "MongoDB Atlas",
-//       "Mongoose",
-//       "Razorpay",
-//       "ImageKit",
-//       "Passport.js",
-//       "Jest",
-//     ],
-//     liveUrl: "https://snitch-trend.onrender.com",
-//     githubUrl: "https://github.com/Darshanwalher/Snitch",
-//   },
-//   {
-//     id: 2,
-//     slug: "dionysus",
-//     number: "02",
-//     title: "Dionysus",
-//     subtitle: "AI Codebase Intelligence",
-//     category: "AI Developer Platform",
-//     year: "2026",
-//     role: "Full-Stack Development (Team of Four)",
-//     description:
-//       "An AI platform that turns a GitHub repository into an interactive architecture map, an auto-generated wiki, semantic code Q&A and a real-time team chat with a built-in AI co-pilot.",
-//     longDescription:
-//       "Dionysus removes the friction of onboarding onto a large codebase. Connect a public or private repository through GitHub OAuth and it is cloned, analysed, chunked and embedded into Pinecone, then used to build everything else. The architecture view groups the code into layered clusters with annotated data-flow edges, and a blast-radius mode highlights upstream callers and downstream dependents when you click a component. A file-level dependency graph flags circular imports, while a schema view parses Mongoose and Prisma models into an ER diagram with missing-index warnings. Gemini generates a five-chapter DeepWiki and answers questions with code citations through a RAG pipeline. AssemblyAI transcribes uploaded meeting audio and extracts engineering action items. Teams chat over WebSockets in per-repository rooms, where mentioning @dionysus brings the AI into the thread and #file mentions link to code. A repository health score from 0 to 100 comes with a radar chart and quick-fix cards. The animated landing page adapts to GPU performance and battery state. The platform is built with React, Redux Toolkit, Tailwind CSS v4, React Flow, Mermaid and Monaco on the front end, and Node.js, Express and MongoDB on the back end.",
-//     coverImage: "/projects/dionysus/cover.png",
-//     heroImage: "/projects/dionysus/hero.png",
-//     gallery: [
-//       "/projects/dionysus/architecture-map.png",
-//       "/projects/dionysus/deepwiki.png",
-//       "/projects/dionysus/qna.png",
-//       "/projects/dionysus/chat.png",
-//     ],
-//     tags: ["AI", "RAG", "React", "Node.js"],
-//     stack: [
-//       "React 19",
-//       "Vite",
-//       "Redux Toolkit",
-//       "Tailwind CSS v4",
-//       "React Flow",
-//       "Mermaid",
-//       "Monaco Editor",
-//       "GSAP",
-//       "Framer Motion",
-//       "Express",
-//       "MongoDB",
-//       "WebSocket",
-//       "Google Gemini",
-//       "Pinecone",
-//       "AssemblyAI",
-//       "Cloudinary",
-//     ],
-//     liveUrl: "",
-//     githubUrl: "",
-//     team: ["Darshan Walher", "Fiza Shaikh", "Omkar Pande", "Tanaya Mote"],
-//   },
-//   {
-//     id: 3,
-//     slug: "fuzzie",
-//     number: "03",
-//     title: "Fuzzie",
-//     subtitle: "Workflow Automation",
-//     category: "SaaS Web App",
-//     year: "2026",
-//     role: "Full-Stack Development, UI Design",
-//     description:
-//       "A no-code automation platform where users drag triggers and actions onto a visual canvas, connect Google Drive, Slack, Discord and Notion, and publish workflows that move work between their apps.",
-//     longDescription:
-//       "Fuzzie is a Zapier-style automation builder created with Next.js 16, React 19 and TypeScript. Users sign in with Clerk, which syncs each account into a PostgreSQL database through a webhook, with Prisma 7 as the data layer. Third-party apps are linked through OAuth flows for Discord webhooks, Slack bots and Notion workspaces, while Google Drive access comes from the user's Google login. The workflow editor is a React Flow canvas where triggers and actions are dragged in and wired together with connection rules, such as one trigger per flow and one outgoing edge per node. A resizable side panel handles each node's settings: the account connection, Slack channel selection, and message or page templates that can include details from a Drive file. Each action can be test-fired, so a Discord message, Slack post or Notion page is sent straight from the editor. Flows are saved to the database and can be published or unpublished, and a Drive activity listener can be started from the Drive node. Profile pictures upload through Uploadcare. The marketing site features a scroll-driven dashboard preview, a parallax product wall, a logo marquee and 3D pricing cards built with Framer Motion, with light and dark themes throughout.",
-//     coverImage: "/projects/fuzzie/cover.png",
-//     heroImage: "/projects/fuzzie/hero.png",
-//     gallery: [
-//       "/projects/fuzzie/landing.png",
-//       "/projects/fuzzie/workflow-editor.png",
-//       "/projects/fuzzie/connections.png",
-//       "/projects/fuzzie/workflows.png",
-//     ],
-//     tags: ["Next.js", "Automation", "TypeScript", "PostgreSQL"],
-//     stack: [
-//       "Next.js 16",
-//       "React 19",
-//       "TypeScript",
-//       "Tailwind CSS v4",
-//       "shadcn/ui",
-//       "React Flow",
-//       "Zustand",
-//       "Framer Motion",
-//       "Clerk",
-//       "Prisma 7",
-//       "PostgreSQL",
-//       "Google Drive API",
-//       "Slack API",
-//       "Discord",
-//       "Notion API",
-//       "Uploadcare",
-//     ],
-//     liveUrl: "",
-//     githubUrl: "",
-//   },
-//   {
-//     id: 4,
-//     slug: "ai-resume-builder",
-//     number: "04",
-//     title: "AI Resume Builder",
-//     subtitle: "Guided Resume Wizard",
-//     category: "AI Web App",
-//     year: "2026",
-//     role: "Full-Stack Development, UI Design",
-//     description:
-//       "A resume builder that walks users through an eight-step wizard, uses Google Gemini to write experience, project and summary text, and scores the finished resume for ATS compatibility.",
-//     longDescription:
-//       "AI Resume Builder is a Next.js 16 App Router app with React 19, TypeScript, Tailwind CSS 4 and MongoDB. Users register and log in with JWT sessions in HttpOnly cookies and bcrypt-hashed passwords, then manage several resumes from a dashboard where they can rename and delete them. Each resume is built in an eight-step wizard covering personal info, education, experience, projects, skills, achievements, an AI summary and a final preview, and progress auto-saves on every step change. Gemini is wired into the wizard: it writes work-experience and project descriptions from a role and tech stack, suggests skills for a job title, drafts a professional summary, and returns an ATS score with strengths, improvements and recommendations. The preview step renders a true A4 page in three templates (Minimalist, Modern Blue and Corporate) and exports to PDF through the browser print pipeline. The interface is fully custom, with no component library, and has a dark and light theme that loads without a flash. The sign-in screens use a blueprint-style design with viewfinder corner brackets and a monospace status readout.",
-//     coverImage: "/projects/ai-resume-builder/cover.png",
-//     heroImage: "/projects/ai-resume-builder/hero.png",
-//     gallery: [
-//       "/projects/ai-resume-builder/dashboard.png",
-//       "/projects/ai-resume-builder/wizard.png",
-//       "/projects/ai-resume-builder/templates.png",
-//       "/projects/ai-resume-builder/ats-score.png",
-//     ],
-//     tags: ["Next.js", "AI", "Gemini", "MongoDB"],
-//     stack: [
-//       "Next.js 16",
-//       "React 19",
-//       "TypeScript",
-//       "Tailwind CSS 4",
-//       "MongoDB",
-//       "Mongoose",
-//       "Google Gemini",
-//       "JWT",
-//       "bcrypt",
-//       "Axios",
-//     ],
-//     liveUrl: "https://resume-builder-chi-flame.vercel.app/",
-//     githubUrl: "",
-//   },
-//   {
-//     id: 5,
-//     slug: "tiny-cats",
-//     number: "05",
-//     title: "Tiny Cats",
-//     subtitle: "Breed Recommendation & MCP",
-//     category: "AI Backend Service",
-//     year: "2026",
-//     role: "Backend Development",
-//     description:
-//       "A TypeScript backend that stores cat breed profiles, recommends breeds by lifestyle, and exposes the same recommendations to AI clients through a Model Context Protocol server.",
-//     longDescription:
-//       "Tiny Cats is two services in one repo. The first is an Express 5 REST API on MongoDB, organised as controllers, services and models, with endpoints to create, list, fetch and regex-search breeds and to filter them by kids-friendly and apartment-friendly preferences. It adds two AI endpoints on Google Gemini 2.5 Flash: a freeform prompt route and a consultation route that pulls matching breeds from the database and prompts Gemini to rank the top five with match scores, pros and cons, and a final recommendation. The second service is a standalone MCP server built with the official SDK and Zod-validated schemas. It registers a recommend_cats tool and a get_all_cats tool that call back into the REST API. The backend also acts as an MCP client: it spawns the server over stdio, calls the tool programmatically, and passes the result to Gemini for a final answer. The README includes request-flow diagrams for all three paths.",
-//     coverImage: "/projects/tiny-cats/cover.png",
-//     heroImage: "/projects/tiny-cats/hero.png",
-//     gallery: [
-//       "/projects/tiny-cats/architecture.png",
-//       "/projects/tiny-cats/ai-consultation.png",
-//       "/projects/tiny-cats/mcp-flow.png",
-//     ],
-//     tags: ["MCP", "TypeScript", "Gemini", "Express"],
-//     stack: [
-//       "TypeScript",
-//       "Node.js",
-//       "Express 5",
-//       "MongoDB",
-//       "Mongoose",
-//       "Google Gemini",
-//       "Model Context Protocol",
-//       "Zod",
-//       "Axios",
-//     ],
-//     liveUrl: "",
-//     githubUrl: "",
-//   },
-//   {
-//     id: 6,
-//     slug: "ai-code-reviewer",
-//     number: "06",
-//     title: "AI Code Reviewer",
-//     subtitle: "Senior-Level Code Reviews",
-//     category: "AI Web App",
-//     year: "2026",
-//     role: "Full-Stack Development",
-//     description:
-//       "A two-pane web app where you paste code and get back a structured senior-engineer review covering bad patterns, issues, a refactored fix and a summary of improvements.",
-//     longDescription:
-//       "AI Code Reviewer pairs a React 19 and Vite front end with an Express backend that calls Google Gemini. The left pane is a code editor with live Prism syntax highlighting, and the right pane renders the review as Markdown with highlighted code blocks. The backend sets a detailed system instruction that casts Gemini as a reviewer with seven years of experience, with a focus on code quality, performance, security flaws such as injection, XSS and CSRF, DRY and SOLID principles, scalability and test coverage. Every answer follows a fixed shape: the problem code, a list of issues, a recommended fix, and the improvements it brings. The interface handles loading with an animated thinking state and shows a friendly message if the request fails. It is deployed on Render, with Express serving the built front end and the API from one app.",
-//     coverImage: "/projects/ai-code-reviewer/cover.png",
-//     heroImage: "/projects/ai-code-reviewer/hero.png",
-//     gallery: [
-//       "/projects/ai-code-reviewer/editor.png",
-//       "/projects/ai-code-reviewer/review.png",
-//       "/projects/ai-code-reviewer/loading.png",
-//     ],
-//     tags: ["React", "AI", "Gemini", "Node.js"],
-//     stack: [
-//       "React 19",
-//       "Vite",
-//       "Express",
-//       "Google Gemini",
-//       "react-markdown",
-//       "Prism.js",
-//       "highlight.js",
-//       "Axios",
-//     ],
-//     liveUrl: "https://code-reviewer-1-n39t.onrender.com",
-//     githubUrl: "",
-//   },
-//   {
-//     id: 7,
-//     slug: "codespaces",
-//     number: "07",
-//     title: "CodeSpaces",
-//     subtitle: "AI-Powered Cloud IDE",
-//     category: "Cloud Platform",
-//     year: "2026",
-//     role: "Full-Stack Development, Cloud Infrastructure",
-//     description:
-//       "A cloud IDE that spins up isolated React sandboxes on Kubernetes, with a live preview, a real terminal and an AI agent that writes and edits frontend code.",
-//     longDescription:
-//       "CodeSpaces is a microservices platform built with React 19, Node.js and Express 5, running on AWS EKS. Each sandbox is a multi-container Kubernetes pod with a Vite dev server, a Socket.IO agent for terminal and file operations, and a sync agent that persists the workspace to AWS S3. A LangGraph ReAct agent powered by Mistral Large lists, reads and updates project files, streaming its progress over SSE. Redis TTL keys and keyspace events clean up idle sandboxes, and a router service proxies wildcard subdomains to the right pod. Authentication uses Google OAuth and email/password with JWT cookies, while RabbitMQ drives login email notifications.",
-//     coverImage: "/projects/codespaces/cover.png",
-//     heroImage: "/projects/codespaces/hero.png",
-//     gallery: [
-//       "/projects/codespaces/dashboard.png",
-//       "/projects/codespaces/editor.png",
-//       "/projects/codespaces/terminal.png",
-//       "/projects/codespaces/ai-chat.png",
-//     ],
-//     tags: ["React", "Kubernetes", "AWS", "LangGraph"],
-//     stack: [
-//       "React 19",
-//       "Redux Toolkit",
-//       "Tailwind CSS v4",
-//       "Node.js",
-//       "Express 5",
-//       "LangGraph",
-//       "Mistral AI",
-//       "Kubernetes (EKS)",
-//       "Docker",
-//       "MongoDB",
-//       "Redis",
-//       "RabbitMQ",
-//       "AWS S3",
-//     ],
-//     liveUrl: "", // TODO
-//     githubUrl: "", // TODO
-//   },
-//   {
-//     id: 8,
-//     slug: "taskflow",
-//     number: "08",
-//     title: "TaskFlow",
-//     subtitle: "Installable Todo App",
-//     category: "Progressive Web App",
-//     year: "2026",
-//     role: "Front-End Development, UI Design",
-//     description:
-//       "An installable, offline-ready task manager with subtasks, priorities, smart due dates and light and dark themes.",
-//     longDescription:
-//       "TaskFlow is a Progressive Web App built with React 19, Vite and Tailwind CSS v4, using Radix UI primitives. Users can organise tasks by priority, category and tags, break them into subtasks, pin important items, and search, filter and sort the list. Data stays in the browser through localStorage, with JSON export and import for backups. A Workbox service worker caches the app for offline use, and it can be installed on desktop and mobile.",
-//     coverImage: "/projects/taskflow/cover.png",
-//     heroImage: "/projects/taskflow/hero.png",
-//     gallery: [
-//       "/projects/taskflow/home.png",
-//       "/projects/taskflow/task-modal.png",
-//       "/projects/taskflow/light-mode.png",
-//       "/projects/taskflow/mobile.png",
-//     ],
-//     tags: ["React", "PWA", "Tailwind CSS", "Vite"],
-//     stack: [
-//       "React 19",
-//       "Vite",
-//       "Tailwind CSS v4",
-//       "Radix UI",
-//       "vite-plugin-pwa",
-//       "Workbox",
-//       "Lucide React",
-//       "Canvas Confetti",
-//     ],
-//     liveUrl: "https://pwa-progressive-web-app.vercel.app/",
-//     githubUrl: "https://github.com/Darshanwalher/PWA---Progressive-Web-App",
-//   },
-//   {
-//     id: 9,
-//     slug: "spotify-recommender",
-//     number: "09",
-//     title: "Spotify Recommender",
-//     subtitle: "Music Recommendation System",
-//     category: "Machine Learning Web App",
-//     year: "2025", // TODO: confirm
-//     role: "Machine Learning, App Development",
-//     description:
-//       "A content-based music recommender that suggests similar songs from audio features, with album art and track details from Spotify.",
-//     longDescription:
-//       "Built with Python and Streamlit, the app uses a K-Nearest Neighbors model from Scikit-learn to find songs with similar audio characteristics such as danceability, energy, tempo, acousticness and valence. Pick a song and it returns up to 10 recommendations, enriched through the Spotify Web API with cover art, artist, album, popularity, links and audio previews where available.",
-//     coverImage: "/projects/spotify-recommender/cover.png",
-//     heroImage: "/projects/spotify-recommender/hero.png",
-//     gallery: [
-//       "/projects/spotify-recommender/home.png",
-//       "/projects/spotify-recommender/recommendations.png",
-//       "/projects/spotify-recommender/top-picks.png",
-//     ],
-//     tags: ["Python", "Streamlit", "Machine Learning", "Spotify API"],
-//     stack: ["Python", "Streamlit", "Scikit-learn", "Pandas", "Spotipy", "Pickle"],
-//     liveUrl: "https://spotify-song-recommendation-system.onrender.com",
-//     githubUrl: "", // TODO
-//   },
-//   {
-//     id: 10,
-//     slug: "whatsapp-chat-analyzer",
-//     number: "10",
-//     title: "WhatsApp Chat Analyzer",
-//     subtitle: "Chat Insights Dashboard",
-//     category: "Data Analytics Web App",
-//     year: "2025", // TODO: confirm
-//     role: "Data Analysis, App Development",
-//     description:
-//       "A dashboard that turns an exported WhatsApp chat into timelines, activity patterns, word and emoji insights and sentiment analysis.",
-//     longDescription:
-//       "Built with Python and Streamlit, the analyzer accepts .txt or .zip chat exports and parses them into a Pandas DataFrame using regular expressions, including multi-line messages. It shows message, word, media and link counts, monthly and daily timelines, the most active days, months and participants, word clouds and emoji usage. It also covers TextBlob sentiment scoring, message length distribution, repeated messages and activity streaks, with light and dark themes.",
-//     coverImage: "/projects/whatsapp-analyzer/cover.png",
-//     heroImage: "/projects/whatsapp-analyzer/hero.png",
-//     gallery: [
-//       "/projects/whatsapp-analyzer/overview.png",
-//       "/projects/whatsapp-analyzer/timeline.png",
-//       "/projects/whatsapp-analyzer/wordcloud.png",
-//       "/projects/whatsapp-analyzer/sentiment.png",
-//     ],
-//     tags: ["Python", "Streamlit", "Pandas", "NLP"],
-//     stack: [
-//       "Python",
-//       "Streamlit",
-//       "Pandas",
-//       "Matplotlib",
-//       "Seaborn",
-//       "NLTK",
-//       "TextBlob",
-//       "WordCloud",
-//     ],
-//     liveUrl: "https://whatsapp-data-insights.onrender.com/",
-//     githubUrl: "", // TODO
-//   },
-//   {
-//     id: 11,
-//     slug: "ai-battle-arena",
-//     number: "11",
-//     title: "AI Battle Arena",
-//     subtitle: "Head-to-Head Model Comparison",
-//     category: "AI Web App",
-//     year: "2026",
-//     role: "Full-Stack Development, UI Design",
-//     description:
-//       "A real-time arena where Mistral and Cohere solve the same coding problem side by side, and Google Gemini judges, scores and explains the winner.",
-//     longDescription:
-//       "AI Battle Arena pairs a React 19 and Tailwind CSS 4 front end with an Express 5 and TypeScript back end. A submitted problem is sent to Mistral and Cohere in parallel, and both solutions appear in side-by-side cards as soon as they are ready. Gemini then returns a structured, Zod-validated verdict with a score out of 10 and reasoning for each. Socket.IO pushes every stage of the battle to the browser, while a LangGraph solve-and-judge pipeline is also exposed through a REST endpoint. The warm dark interface includes Markdown rendering, syntax-highlighted code with one-click copy, loading skeletons and prompt suggestions.",
-//     coverImage: "/projects/ai-battle-arena/cover.png",
-//     heroImage: "/projects/ai-battle-arena/hero.png",
-//     gallery: [
-//       "/projects/ai-battle-arena/home.png",
-//       "/projects/ai-battle-arena/battle.png",
-//       "/projects/ai-battle-arena/verdict.png",
-//     ],
-//     tags: ["AI", "LangGraph", "TypeScript", "Socket.IO"],
-//     stack: [
-//       "React 19",
-//       "Vite",
-//       "Tailwind CSS 4",
-//       "TypeScript",
-//       "Express 5",
-//       "Socket.IO",
-//       "LangChain",
-//       "LangGraph",
-//       "Mistral AI",
-//       "Cohere",
-//       "Google Gemini",
-//       "Zod",
-//     ],
-//     liveUrl: "",
-//     githubUrl: "",
-//   },
-//   {
-//     id: 12,
-//     slug: "perplexity-clone",
-//     number: "12",
-//     title: "Perplexity Clone",
-//     subtitle: "AI Answer Engine",
-//     category: "AI Web App",
-//     year: "2026",
-//     role: "Full-Stack Development, UI Design",
-//     description:
-//       "A Perplexity-inspired chat app where an AI agent searches the web when it needs current information, with saved conversation threads and email-verified accounts.",
-//     longDescription:
-//       "This full-stack app uses React 19, Redux Toolkit and Tailwind CSS on the front end, with Express 5 and MongoDB behind it. A LangChain agent running on Google Gemini answers questions using the thread's history and calls Tavily search when it needs up-to-date information. Mistral generates a short title for each new conversation. Users register, verify their email through the Gmail API and sign in with JWT cookie sessions. Threads can be reopened or deleted, answers render as Markdown, and the layout adapts to mobile with a slide-out sidebar. It is deployed on Render, with Express serving the built front end.",
-//     coverImage: "/projects/perplexity-clone/cover.png",
-//     heroImage: "/projects/perplexity-clone/hero.png",
-//     gallery: [
-//       "/projects/perplexity-clone/home.png",
-//       "/projects/perplexity-clone/chat.png",
-//       "/projects/perplexity-clone/login.png",
-//       "/projects/perplexity-clone/mobile.png",
-//     ],
-//     tags: ["AI Agent", "React", "Node.js", "MongoDB"],
-//     stack: [
-//       "React 19",
-//       "Redux Toolkit",
-//       "Tailwind CSS 4",
-//       "Express 5",
-//       "MongoDB",
-//       "Mongoose",
-//       "LangChain",
-//       "Google Gemini",
-//       "Mistral AI",
-//       "Tavily",
-//       "JWT",
-//       "Gmail API",
-//     ],
-//     liveUrl: "https://perolexity.onrender.com",
-//     githubUrl: "",
-//   },
-// ];

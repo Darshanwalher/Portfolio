@@ -6,14 +6,15 @@ import gsap, { ScrollTrigger, useGSAP } from "@/libs/gsap";
 import useViewTransition from "@/hooks/useViewTransition";
 
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const SANS = "font-[family-name:var(--font-inter)]";
+const MONO = "font-[family-name:var(--font-jetbrains-mono)]";
 
 function splitIntoParagraphs(text) {
   if (!text) return [];
-  // Split only on sentence endings so "Next.js" or "Socket.IO" stay intact.
-  const s = text.split(/(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean);
-  if (s.length <= 4) return [text.trim()];
-  const mid = Math.ceil(s.length / 2);
-  return [s.slice(0, mid).join(" "), s.slice(mid).join(" ")];
+  return text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 }
 
 function SplitHoverText({ text }) {
@@ -309,7 +310,7 @@ const ProjectPage = ({ project, nextProject }) => {
 
       {/* OVERVIEW */}
       <section className="project-section overview-section relative z-20 min-h-screen w-full bg-white">
-        <div className="flex min-h-screen w-full flex-col justify-center gap-10 px-6 py-16 md:px-12 lg:gap-12">
+        <div className="flex min-h-screen w-full flex-col justify-center gap-12 px-6 py-16 md:px-12 lg:gap-14">
           <header className="overview-fade grid gap-8 lg:grid-cols-12 lg:items-end">
             <h2 className="text-balance text-[clamp(2.2rem,5vw,4.8rem)] font-medium leading-none tracking-[-0.045em] lg:col-span-8">
               {project.subtitle}
@@ -319,7 +320,8 @@ const ProjectPage = ({ project, nextProject }) => {
             </p>
           </header>
 
-          <div className="grid gap-12 border-t border-[#010101] pt-8 lg:grid-cols-12 lg:gap-x-12">
+          <div className="grid gap-x-12 gap-y-12 border-t border-[#010101] pt-8 lg:grid-cols-12">
+            {/* Project facts + Masked Tech Stack */}
             <aside className="overview-fade lg:col-span-4">
               <dl className="divide-y divide-[#010101]/10">
                 {facts.map(([label, value]) => (
@@ -329,37 +331,54 @@ const ProjectPage = ({ project, nextProject }) => {
                   </div>
                 ))}
               </dl>
+
               {project.stack?.length > 0 && (
-                <div className="mt-8 border-t border-[#010101]/10 pt-6">
-                  <h3 className="mb-3 text-[0.85rem] text-[#010101]/45">Built with</h3>
-                  <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                <div className="mt-8 border-t border-[#010101]/10 pt-5">
+                  <span className={`mb-3 block text-[0.75rem] uppercase tracking-[0.14em] text-[#010101]/45 ${MONO}`}>
+                    Built with
+                  </span>
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
                     {project.stack.map((tech, idx) => (
-                      <li
-                        key={tech}
-                        className="text-[clamp(1.05rem,1.4vw,1.35rem)] font-medium leading-tight tracking-[-0.02em] transition-colors duration-300 hover:text-[#010101]/35"
-                      >
+                      <div key={tech} className="inline-flex items-baseline gap-2.5">
                         <TextReveal
                           trigger="scroll"
-                          scrollStart="top 90%"
+                          scrollStart="top 92%"
                           splitBy="chars"
                           blur={0}
                           skew={3}
                           duration={0.65}
-                          delay={idx * 0.03}
+                          delay={idx * 0.035}
                         >
-                          <span>{tech}</span>
+                          <span className={`text-[1.05rem] font-medium tracking-[-0.02em] text-[#010101]/85 transition-colors duration-300 hover:text-[#010101] ${SANS}`}>
+                            {tech}
+                          </span>
                         </TextReveal>
-                      </li>
+                        {idx < project.stack.length - 1 && (
+                          <span aria-hidden="true" className="text-[0.8rem] text-[#010101]/25">
+                            /
+                          </span>
+                        )}
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               )}
             </aside>
 
+            {/* Story: structured 3-beat narrative with lead paragraph */}
             <div className="overview-fade lg:col-span-8">
-              <div className="gap-10 text-pretty md:columns-2">
+              <div className="max-w-[66ch] space-y-5 text-pretty">
                 {paragraphs.map((para, i) => (
-                  <p key={i} className="mb-4 text-[0.98rem] leading-[1.75] text-[#010101]/80">{para}</p>
+                  <p
+                    key={i}
+                    className={
+                      i === 0
+                        ? "text-[clamp(1.1rem,1.5vw,1.3rem)] leading-[1.6] text-[#010101]"
+                        : "text-[1rem] leading-[1.75] text-[#010101]/68"
+                    }
+                  >
+                    {para}
+                  </p>
                 ))}
               </div>
             </div>
