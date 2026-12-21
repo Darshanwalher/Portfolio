@@ -1,11 +1,23 @@
+import ProjectPage from "@/components/ProjectPage";
+import { projects } from "@/data/projects";
+import { notFound } from "next/navigation";
 
+export default async function Page({ params }) {
+  const { slug } = await params;
 
-export default async function Page() {
+  const project = projects.find((p) => p.slug === slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  const index = projects.findIndex((p) => p.slug === slug);
+  const nextProject = projects[(index + 1) % projects.length];
+
   return (
-    <div>
-        <h1 className="text-4xl font-bold">  
-            
-        </h1>
-    </div>
+    <ProjectPage
+      project={project}
+      nextProject={nextProject}
+    />
   );
 }
