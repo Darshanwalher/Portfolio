@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "@/libs/gsap";
 import TextReveal from "./TextReveal";
+import useViewTransition from "@/hooks/useViewTransition";
 
 // ---- ORIGINAL sizes and hover motion (unchanged) ----
 const CARD_W = 300;
@@ -98,9 +99,17 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
     titleRef.current?.reverse(TEXT_LEAVE_SPEED);
   };
 
+  const { navigateTo } = useViewTransition();
+
+  const handleClick = () => {
+    // Navigate to the project page with a transition effect
+    navigateTo(`/project/${project.slug}`);
+  }
+
   return (
     <div
       ref={cardRef}
+      onClick={handleClick}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       style={{
