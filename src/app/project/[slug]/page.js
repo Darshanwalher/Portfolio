@@ -2,6 +2,12 @@ import ProjectPage from "@/components/ProjectPage";
 import { projects } from "@/data/projects";
 import { notFound } from "next/navigation";
 
+export function generateStaticParams() {
+  return projects.map((project) => ({
+    slug: project.slug,
+  }));
+}
+
 export default async function Page({ params }) {
   const { slug } = await params;
 
@@ -16,6 +22,7 @@ export default async function Page({ params }) {
 
   return (
     <ProjectPage
+      key={project.slug}
       project={project}
       nextProject={nextProject}
     />
