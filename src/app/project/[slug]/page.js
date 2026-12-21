@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import ProjectPage from "@/components/ProjectPage";
 import { projects } from "@/data/projects";
 import { notFound } from "next/navigation";
@@ -8,7 +9,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function Page({ params }) {
+async function ProjectContent({ params }) {
   const { slug } = await params;
 
   const project = projects.find((p) => p.slug === slug);
@@ -26,5 +27,13 @@ export default async function Page({ params }) {
       project={project}
       nextProject={nextProject}
     />
+  );
+}
+
+export default function Page({ params }) {
+  return (
+    <Suspense fallback={null}>
+      <ProjectContent params={params} />
+    </Suspense>
   );
 }

@@ -309,7 +309,7 @@ const ProjectPage = ({ project, nextProject }) => {
 
       {/* OVERVIEW */}
       <section className="project-section overview-section relative z-20 min-h-screen w-full bg-white">
-        <div className="flex min-h-screen w-full flex-col justify-center gap-14 px-6 py-20 md:px-12 lg:gap-16">
+        <div className="flex min-h-screen w-full flex-col justify-center gap-10 px-6 py-16 md:px-12 lg:gap-12">
           <header className="overview-fade grid gap-8 lg:grid-cols-12 lg:items-end">
             <h2 className="text-balance text-[clamp(2.2rem,5vw,4.8rem)] font-medium leading-none tracking-[-0.045em] lg:col-span-8">
               {project.subtitle}
@@ -329,20 +329,31 @@ const ProjectPage = ({ project, nextProject }) => {
                   </div>
                 ))}
               </dl>
-              <div className="mt-6 flex flex-col">
-                {links.map(([label, href]) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between border-b border-[#010101] px-1 py-4 text-[1.05rem] transition-all duration-300 hover:bg-[#010101] hover:px-4 hover:text-white"
-                  >
-                    {label}
-                    <span aria-hidden="true" className="transition-transform duration-300 group-hover:rotate-45">↗</span>
-                  </a>
-                ))}
-              </div>
+              {project.stack?.length > 0 && (
+                <div className="mt-8 border-t border-[#010101]/10 pt-6">
+                  <h3 className="mb-3 text-[0.85rem] text-[#010101]/45">Built with</h3>
+                  <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                    {project.stack.map((tech, idx) => (
+                      <li
+                        key={tech}
+                        className="text-[clamp(1.05rem,1.4vw,1.35rem)] font-medium leading-tight tracking-[-0.02em] transition-colors duration-300 hover:text-[#010101]/35"
+                      >
+                        <TextReveal
+                          trigger="scroll"
+                          scrollStart="top 90%"
+                          splitBy="chars"
+                          blur={0}
+                          skew={3}
+                          duration={0.65}
+                          delay={idx * 0.03}
+                        >
+                          <span>{tech}</span>
+                        </TextReveal>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </aside>
 
             <div className="overview-fade lg:col-span-8">
@@ -351,21 +362,6 @@ const ProjectPage = ({ project, nextProject }) => {
                   <p key={i} className="mb-4 text-[0.98rem] leading-[1.75] text-[#010101]/80">{para}</p>
                 ))}
               </div>
-              {project.stack?.length > 0 && (
-                <div className="mt-10">
-                  <h3 className="mb-4 text-[0.85rem] text-[#010101]/45">Built with</h3>
-                  <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                    {project.stack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="text-[clamp(1.25rem,2.2vw,2rem)] font-medium leading-tight tracking-[-0.03em] transition-colors duration-300 hover:text-[#010101]/35"
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
           </div>
         </div>
