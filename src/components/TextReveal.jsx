@@ -188,6 +188,7 @@ const TextReveal = forwardRef(
           initRef.current = null;
           clearTimeout(fallbackTimer);
           tlRef.current?.kill();
+          tlRef.current = null;
           split?.revert();
         };
       },

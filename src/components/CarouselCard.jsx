@@ -37,6 +37,9 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
     return () => {
       clearCalls();
       gsap.killTweensOf([card, img, panel]);
+      gsap.set(card, { width: CARD_W, height: CARD_H });
+      gsap.set(img, { scale: 1.6 });
+      gsap.set(panel, { y: 0 });
     };
   }, []);
 

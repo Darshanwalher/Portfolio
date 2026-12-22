@@ -29,6 +29,7 @@ export default function Home() {
     return () => {
       window.removeEventListener("resize", fit);
       clearTimeout(timer.current);
+      setActive(null); // add this line
     };
   }, []);
 
