@@ -41,63 +41,62 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
   }, []);
 
   const onEnter = () => {
-    onHoverStart?.();
-    clearCalls();
+  onHoverStart?.();
+  clearCalls();
 
-    gsap.to(cardRef.current, {
-      width: CARD_W * SCALE,
-      height: CARD_H * SCALE,
-      duration: 0.4,
-      ease: "power3.out",
-    });
+  gsap.to(cardRef.current, {
+    width: CARD_W * SCALE,
+    height: CARD_H * SCALE,
+    duration: 0.4,
+    ease: "power3.out",
+    overwrite: "auto",
+  });
+  gsap.to(imgRef.current, {
+    scale: 1,
+    duration: 0.42,
+    ease: "power3.out",
+    overwrite: "auto",
+  });
+  gsap.to(panelRef.current, {
+    y: DELTA,
+    duration: 0.4,
+    ease: "power3.out",
+    overwrite: "auto",
+  });
 
-    gsap.to(imgRef.current, {
-      scale: 1,
-      duration: 0.42,
-      ease: "power3.out",
-    });
+  calls.current.push(
+    gsap.delayedCall(TEXT_DELAY, () => numberRef.current?.play()),
+    gsap.delayedCall(TEXT_DELAY + TITLE_OFFSET, () => titleRef.current?.play())
+  );
+};
 
-    // Keeps the label fixed while the card grows up towards it.
-    // (Delete this tween and the "+ DELTA" below if you want the label to
-    // travel with the card's top edge like the original.)
-    gsap.to(panelRef.current, {
-      y: DELTA,
-      duration: 0.4,
-      ease: "power3.out",
-    });
+const onLeave = () => {
+  onHoverEnd?.();
+  clearCalls();
 
-    calls.current.push(
-      gsap.delayedCall(TEXT_DELAY, () => numberRef.current?.play()),
-      gsap.delayedCall(TEXT_DELAY + TITLE_OFFSET, () => titleRef.current?.play())
-    );
-  };
+  gsap.to(cardRef.current, {
+    width: CARD_W,
+    height: CARD_H,
+    duration: 0.17,
+    ease: "power3.out",
+    overwrite: "auto",
+  });
+  gsap.to(imgRef.current, {
+    scale: 1.6,
+    duration: 0.19,
+    ease: "power3.out",
+    overwrite: "auto",
+  });
+  gsap.to(panelRef.current, {
+    y: 0,
+    duration: 0.17,
+    ease: "power3.out",
+    overwrite: "auto",
+  });
 
-  const onLeave = () => {
-    onHoverEnd?.();
-    clearCalls();
-
-    gsap.to(cardRef.current, {
-      width: CARD_W,
-      height: CARD_H,
-      duration: 0.17,
-      ease: "power3.out",
-    });
-
-    gsap.to(imgRef.current, {
-      scale: 1.6,
-      duration: 0.19,
-      ease: "power3.out",
-    });
-
-    gsap.to(panelRef.current, {
-      y: 0,
-      duration: 0.17,
-      ease: "power3.out",
-    });
-
-    numberRef.current?.reverse(TEXT_LEAVE_SPEED);
-    titleRef.current?.reverse(TEXT_LEAVE_SPEED);
-  };
+  numberRef.current?.reverse(TEXT_LEAVE_SPEED);
+  titleRef.current?.reverse(TEXT_LEAVE_SPEED);
+};
 
   const { navigateTo } = useViewTransition();
 
@@ -119,7 +118,7 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
         overflow: "visible",
         cursor: "pointer",
       }}
-      className="relative bg-red-300"
+      className="relative"
     >
       {/* Title Panel */}
       <div
@@ -150,7 +149,7 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
           style={{ transformOrigin: "center center", userSelect: "none" }}
           className="h-full scale-[1.6] w-full  object-cover "
           ref={imgRef}
-          src={project.coverImage}
+          src={project.coverImage.replace("w=1600", "w=1200")} decoding="async"
           alt={project.title}
         />
       </div>

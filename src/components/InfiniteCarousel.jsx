@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import CarouselCard from "./CarouselCard";
 import gsap from "@/libs/gsap";
+
 
 // ORIGINAL file, unchanged
 const CARD_W = 300;
@@ -60,4 +61,4 @@ const InfiniteCarousel = ({ projects }) => {
   );
 };
 
-export default InfiniteCarousel;
+export default memo(InfiniteCarousel);
