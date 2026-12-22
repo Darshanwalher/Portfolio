@@ -16,18 +16,28 @@ const TRACK_H = CARD_H * SCALE;
 const InfiniteCarousel = ({ projects }) => {
   const trackRef = useRef(null);
   const tweenRef = useRef(null);
+  const progressRef = useRef(0);
 
   useEffect(() => {
     const singleWidth = projects.length * (CARD_W + CARD_GAP);
 
-    tweenRef.current = gsap.to(trackRef.current, {
-      x: -singleWidth,
-      ease: "none",
-      duration: DURATION,
-      repeat: -1,
-    });
+    const tween = gsap.fromTo(
+      trackRef.current,
+      { x: 0 },
+      {
+        x: -singleWidth,
+        ease: "none",
+        duration: DURATION,
+        repeat: -1,
+      }
+    );
+    tween.progress(progressRef.current); // carry on from where it was
+    tweenRef.current = tween;
 
-    return () => tweenRef.current?.kill();
+    return () => {
+      progressRef.current = tween.progress(); // remember the position
+      tween.kill();
+    };
   }, [projects]);
 
   const doubled = [...projects, ...projects];
