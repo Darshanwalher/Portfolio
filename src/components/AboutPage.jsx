@@ -1,12 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
 import TextReveal from "./TextReveal";
+import JourneySection from "./JourneySection";
 import gsap, { ScrollTrigger, SplitText, useGSAP } from "@/libs/gsap";
-import useViewTransition from "@/hooks/useViewTransition";
 import { about } from "@/data/about";
-import { projects } from "@/data/projects";
 
 // globals.css sets h1/h3/span to mono and h2/p/h4 to Inter,
 // so anything that should be Inter gets SANS explicitly.
@@ -18,11 +16,6 @@ const GRID = "grid gap-6 lg:grid-cols-12 lg:gap-x-8";
 const BIG_TITLE =
   "text-[clamp(2.2rem,4.4vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.04em]";
 const ROMAN = ["i.", "ii.", "iii.", "iv.", "v."];
-
-// Group projects by year (ascending) for the journey chapter.
-const timeline = [...new Set(projects.map((p) => p.year))]
-  .sort()
-  .map((year) => ({ year, items: projects.filter((p) => p.year === year) }));
 
 const Label = ({ children, className = "", tone = "text-[#6b6b6b]" }) => (
   <span className={`${MONO} block text-[0.75rem] tracking-[0.06em] ${tone} ${className}`}>
@@ -74,18 +67,10 @@ function ToolColumn({ group }) {
 
 const AboutPage = () => {
   const containerRef = useRef(null);
-  const { navigateTo } = useViewTransition();
-  const { hero, story, drive, journey, toolkit, funFact, contact } = about;
+  const { hero, story, drive, toolkit, funFact, contact } = about;
 
   const mailto = contact.email ? `mailto:${contact.email}` : null;
   const links = contact.links.filter((l) => l.href);
-
-  // Same behaviour as the Navbar: keep new-tab / modified clicks native.
-  const handleNavigate = (e, href) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    navigateTo(href);
-  };
 
   useGSAP(
     () => {
@@ -312,48 +297,7 @@ const AboutPage = () => {
       </section>
 
       {/* 03 JOURNEY */}
-      <section className={SECTION}>
-        <ChapterHeader label={journey.label} title={journey.title} />
-
-        <div data-stagger className={`mt-14 gap-y-12 ${GRID}`}>
-          <div data-item className="relative pt-5 lg:col-span-4">
-            <Line />
-            <p className={`${BIG_TITLE} text-[#8a8a85]`}>{journey.now.title}</p>
-            <p className="mt-4 max-w-[34ch] text-[1rem] leading-[1.6] text-[#010101]/65">
-              {journey.now.text}
-            </p>
-          </div>
-
-          {timeline.map(({ year, items }) => (
-            <div key={year} data-item className="relative pt-5 lg:col-span-4">
-              <Line />
-              <p className={BIG_TITLE}>{year}</p>
-              {journey.descriptions[year] && (
-                <p className="mb-5 mt-4 max-w-[34ch] text-[1rem] leading-[1.6] text-[#010101]/65">
-                  {journey.descriptions[year]}
-                </p>
-              )}
-              <ul
-                className={`text-[1.1rem] leading-[2] ${
-                  items.length > 4 ? "sm:columns-2 sm:gap-x-6" : ""
-                }`}
-              >
-                {items.map((project) => (
-                  <li key={project.slug} className="break-inside-avoid">
-                    <Link
-                      href={`/project/${project.slug}`}
-                      onClick={(e) => handleNavigate(e, `/project/${project.slug}`)}
-                      className="editorial-link"
-                    >
-                      {project.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
+      <JourneySection />
 
       {/* 04 TOOLKIT */}
       <section className={SECTION}>
@@ -405,9 +349,7 @@ const AboutPage = () => {
                 skew={3}
                 duration={1.1}
               >
-                <h2
-                  className={`max-w-[12ch] text-[clamp(3rem,9vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.045em]`}
-                >
+                <h2 className="max-w-[12ch] text-[clamp(3rem,9vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.045em]">
                   {contact.title}
                 </h2>
               </TextReveal>
