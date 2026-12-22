@@ -1,94 +1,115 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "@/libs/gsap";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 
 const W = 320;
 const H = 200;
-const FOLLOW = 0.35; // 0 to 1: higher stays closer to the cursor
+const FOLLOW_MS = 90; // higher = floatier, lower = snappier
+const MAX_TILT = 6; // degrees, set to 0 to disable
+const subscribe = () => () => {};
 
-// Shows the image of `activeSlug`, moving smoothly with the pointer and tilting slightly
 export default function HoverImagePreview({ projects, activeSlug }) {
   const boxRef = useRef(null);
-  const target = useRef({ x: 0, y: 0 });
-  const pos = useRef({ x: 0, y: 0 });
-  const visible = useRef(false);
+  // false on the server, true in the browser (document.body is needed)
+  const inBrowser = useSyncExternalStore(subscribe, () => true, () => false);
 
   useEffect(() => {
-    const box = boxRef.current;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const target = { x: 0, y: 0 };
+    const pos = { x: 0, y: 0 };
+    let frame = 0;
+    let last = 0;
+    let started = false;
 
-    const move = (e) => {
-      target.current = { x: e.clientX, y: e.clientY };
+    const tick = (now) => {
+      const dt = Math.min(Math.max(now - last, 0), 64);
+      last = now;
+
+      // Frame-rate independent easing: same feel at 60Hz and 120Hz
+      const k = reduced.matches ? 1 : 1 - Math.exp(-dt / FOLLOW_MS);
+      pos.x += (target.x - pos.x) * k;
+      pos.y += (target.y - pos.y) * k;
+
+      const dx = target.x - pos.x;
+      const settled = Math.abs(dx) < 0.1 && Math.abs(target.y - pos.y) < 0.1;
+      const tilt =
+        reduced.matches || settled
+          ? 0
+          : Math.max(-MAX_TILT, Math.min(MAX_TILT, dx * 0.04));
+
+      if (boxRef.current) {
+        boxRef.current.style.transform = `translate3d(${pos.x - W / 2}px, ${pos.y - H / 2}px, 0) rotate(${tilt}deg)`;
+      }
+
+      // Stop the loop when there is nothing left to animate
+      frame = settled ? 0 : requestAnimationFrame(tick);
     };
 
-    const setX = gsap.quickSetter(box, "x", "px");
-    const setY = gsap.quickSetter(box, "y", "px");
-    const setTilt = gsap.quickSetter(box, "rotation", "deg");
-    let tilt = 0;
+    const move = (e) => {
+      if (e.pointerType === "touch") return;
+      target.x = e.clientX;
+      target.y = e.clientY;
 
-    const tick = () => {
-      const p = pos.current;
-      const t = target.current;
-      // Same feel on 60Hz and 120Hz screens
-      const frames = gsap.ticker.deltaRatio(60);
-      const follow = 1 - Math.pow(1 - FOLLOW, frames);
-      const dx = (t.x - p.x) * follow;
-      p.x += dx;
-      p.y += (t.y - p.y) * follow;
+      // First movement: jump there, so it doesn't fly in from the corner
+      if (!started) {
+        started = true;
+        pos.x = target.x;
+        pos.y = target.y;
+      }
 
-      // Tilt eases in and out, so it never jerks
-      const wanted = reduced ? 0 : gsap.utils.clamp(-8, 8, (dx / frames) * 0.25);
-      tilt += (wanted - tilt) * (1 - Math.pow(0.85, frames));
-
-      setX(Math.min(p.x + 40, window.innerWidth - W - 24));
-      setY(p.y - H / 2);
-      setTilt(tilt);
+      if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
     };
 
     window.addEventListener("pointermove", move, { passive: true });
-    gsap.ticker.add(tick);
     return () => {
       window.removeEventListener("pointermove", move);
-      gsap.ticker.remove(tick);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
-  useEffect(() => {
-    const show = Boolean(activeSlug) && window.matchMedia("(hover: hover)").matches;
+  if (!inBrowser) return null;
 
-    // First appearance starts at the pointer, not where it was last hidden
-    if (show && !visible.current) {
-      pos.current = { ...target.current };
-    }
-    visible.current = show;
-
-    gsap.to(boxRef.current, {
-      autoAlpha: show ? 1 : 0,
-      scale: show ? 1 : 0.6,
-      duration: 0.35,
-      ease: "power3.out",
-      overwrite: "auto",
-    });
-  }, [activeSlug]);
-
-  return (
+  // Rendered on <body>, so no parent element can shift its position
+  return createPortal(
     <div
       ref={boxRef}
       aria-hidden="true"
-      className="pointer-events-none invisible will-change-transform fixed left-0 top-0 z-50 overflow-hidden rounded-md opacity-0 shadow-2xl"
-      style={{ width: W, height: H }}
+      style={{
+        position: "fixed",
+        left: 0,
+        top: 0,
+        width: W,
+        height: H,
+        zIndex: 50,
+        pointerEvents: "none",
+        willChange: "transform",
+      }}
     >
-      {projects.map((p) => (
-        <img
-          key={p.slug}
-          src={p.coverImage.replace("w=1600", "w=600")}
-          alt=""
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
-            p.slug === activeSlug ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      ))}
-    </div>
+      <div
+        className={`relative h-full w-full overflow-hidden rounded-md shadow-2xl transition-[opacity,scale] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          activeSlug ? "scale-100 opacity-100 duration-500" : "scale-75 opacity-0 duration-300"
+        }`}
+      >
+        {projects.map((p) => (
+          <img
+            key={p.slug}
+            src={p.coverImage.replace("w=1600", "w=600")}
+            alt=""
+            decoding="async"
+            className={`absolute inset-0 h-full w-full object-cover transition-[opacity,scale] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              p.slug === activeSlug
+                ? "z-10 scale-100 opacity-100 duration-500"
+                : // The old image stays put underneath while the new one fades over it
+                  "z-0 scale-110 opacity-0 delay-500 duration-0"
+            }`}
+          />
+        ))}
+      </div>
+    </div>,
+    document.body
   );
 }
