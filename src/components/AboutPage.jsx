@@ -1,15 +1,20 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import TextReveal from "./TextReveal";
 import JourneySection from "./JourneySection";
 import gsap, { ScrollTrigger, SplitText, useGSAP } from "@/libs/gsap";
+import useViewTransition from "@/hooks/useViewTransition";
 import { about } from "@/data/about";
 
 // globals.css sets h1/h3/span to mono and h2/p/h4 to Inter,
 // so anything that should be Inter gets SANS explicitly.
 const SANS = "font-[family-name:var(--font-inter)]";
 const MONO = "font-[family-name:var(--font-jetbrains-mono)]";
+
+// Last section colour. Other options: #0f0f0f, #161616, #1c1c1c
+const SHADE = "#141414";
 
 const SECTION = "border-t border-[#010101] px-6 py-24 md:px-12 lg:py-28";
 const GRID = "grid gap-6 lg:grid-cols-12 lg:gap-x-8";
@@ -67,10 +72,15 @@ function ToolColumn({ group }) {
 
 const AboutPage = () => {
   const containerRef = useRef(null);
+  const { navigateTo } = useViewTransition();
   const { hero, story, drive, toolkit, funFact, contact } = about;
 
-  const mailto = contact.email ? `mailto:${contact.email}` : null;
-  const links = contact.links.filter((l) => l.href);
+  const openContact = (e) => {
+    // Let Ctrl/Cmd-click still open a new tab
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigateTo("/contact");
+  };
 
   useGSAP(
     () => {
@@ -169,32 +179,6 @@ const AboutPage = () => {
           }
         );
       }
-
-      // 6. Mouse only: the Say hello button follows the cursor a little
-      const mm = gsap.matchMedia();
-      mm.add("(hover: hover) and (pointer: fine)", () => {
-        const cleanups = [];
-        q(".magnet").forEach((el) => {
-          const x = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3" });
-          const y = gsap.quickTo(el, "y", { duration: 0.4, ease: "power3" });
-          const move = (e) => {
-            const r = el.getBoundingClientRect();
-            x((e.clientX - r.left - r.width / 2) * 0.3);
-            y((e.clientY - r.top - r.height / 2) * 0.3);
-          };
-          const leave = () => {
-            x(0);
-            y(0);
-          };
-          el.addEventListener("pointermove", move);
-          el.addEventListener("pointerleave", leave);
-          cleanups.push(() => {
-            el.removeEventListener("pointermove", move);
-            el.removeEventListener("pointerleave", leave);
-          });
-        });
-        return () => cleanups.forEach((fn) => fn());
-      });
 
       // Text splits and fonts change the page height, so measure again.
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
@@ -334,13 +318,16 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* 06 SAY HELLO */}
-      <section id="contact" className="relative z-10 pt-10">
-        <div className="closing-card flex min-h-[90vh] flex-col justify-between bg-[#010101] px-6 pb-8 pt-24 text-white shadow-[0_-30px_80px_rgba(0,0,0,0.22)] md:px-12 md:pt-28">
-          <div>
+      {/* 06 SAY HELLO: fits in one screen */}
+      <section id="contact" className="relative z-10">
+        <div
+          style={{ backgroundColor: SHADE }}
+          className="closing-card relative flex h-svh min-h-[600px] flex-col overflow-hidden px-6 pb-6 pt-20 text-white shadow-[0_-30px_80px_rgba(0,0,0,0.22)] md:px-12"
+        >
+          <div className="my-auto">
             <Label tone="text-white/60">{contact.label}</Label>
 
-            <div className="mt-7">
+            <div className="mt-5">
               <TextReveal
                 trigger="scroll"
                 scrollStart="top 80%"
@@ -349,55 +336,33 @@ const AboutPage = () => {
                 skew={3}
                 duration={1.1}
               >
-                <h2 className="max-w-[12ch] text-[clamp(3rem,9vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.045em]">
+                {/* leading 1.1 stops the g's being cut off */}
+                <h2 className="max-w-[12ch] text-[clamp(2.5rem,min(8vw,12vh),7rem)] font-medium leading-[1.1] tracking-[-0.045em]">
                   {contact.title}
                 </h2>
               </TextReveal>
             </div>
 
-            <p
-              data-fade
-              className="mt-10 max-w-[52ch] text-[1.15rem] leading-[1.6] text-white/70"
-            >
+            <p data-fade className="mt-6 max-w-[52ch] text-[1.1rem] leading-[1.6] text-white/70">
               {contact.text}
             </p>
-
-            {mailto && (
-              <div className="mt-16 flex flex-wrap items-center justify-between gap-8">
-                <a
-                  href={mailto}
-                  className="editorial-link text-[clamp(1.4rem,2.4vw,2rem)] font-medium tracking-[-0.02em]"
-                >
-                  {contact.email}
-                </a>
-                <a
-                  href={mailto}
-                  className="magnet flex h-28 w-28 items-center justify-center rounded-full bg-white text-[0.95rem] font-medium text-[#010101] md:h-32 md:w-32"
-                >
-                  Say hello
-                </a>
-              </div>
-            )}
           </div>
 
-          <div className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-[0.85rem] text-white/60">
-            <div className="flex gap-8">
-              {links.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-link transition-colors duration-300 hover:text-white"
-                >
-                  {link.label} <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
+          <Link
+            href="/contact"
+            onClick={openContact}
+            style={{ color: SHADE }}
+            className="absolute bottom-24 right-6 z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-[0.95rem] font-medium md:right-12 md:h-32 md:w-32"
+          >
+            Say hello
+            <span className="mt-1 text-[0.6rem] font-normal opacity-60">click me</span>
+          </Link>
+
+          <div className="flex justify-end border-t border-white/15 pt-5 text-[0.85rem] text-white/60">
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="editorial-link cursor-pointer transition-colors duration-300 hover:text-white"
+              className="editorial-link relative z-20 cursor-pointer transition-colors duration-300 hover:text-white"
             >
               Back to top <span aria-hidden="true">↑</span>
             </button>

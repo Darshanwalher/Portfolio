@@ -92,10 +92,10 @@ export const about = {
     label: "06 / say hello",
     title: "Let's build something worth remembering.",
     text: "I'm always excited about new challenges, learning something unfamiliar, and collaborating with people who love building things that matter.",
-    email: "", // TODO: add your email. The email link and Say hello button appear once this is set.
+    email: "darshanwalher21@gmail.com", // TODO: add your email. The email link and Say hello button appear once this is set.
     links: [
       { label: "GitHub", href: "https://github.com/Darshanwalher" },
-      { label: "LinkedIn", href: "" }, // TODO: add your LinkedIn URL
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/darshanwalher" }, // TODO: add your LinkedIn URL
     ],
   },
 };
