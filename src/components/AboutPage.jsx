@@ -72,8 +72,6 @@ function ToolColumn({ group }) {
 
 const AboutPage = () => {
   const containerRef = useRef(null);
-  // true while "Say hello" is hovered or focused
-  const [lit, setLit] = useState(false);
   const { navigateTo } = useViewTransition();
   const { hero, story, drive, toolkit, funFact, contact } = about;
 
@@ -167,7 +165,7 @@ const AboutPage = () => {
       if (card) {
         gsap.fromTo(
           card,
-          { rotate: 10, transformOrigin: "0% 100%" },
+          { rotate: 6, transformOrigin: "0% 100%" },
           {
             rotate: 0,
             ease: "none",
@@ -323,8 +321,8 @@ const AboutPage = () => {
       {/* 06 SAY HELLO: fits in one screen */}
       <section id="contact" className="relative z-10">
         <div
-          style={{ backgroundColor: lit ? "#ffffff" : DARK, color: lit ? DARK : "#ffffff" }}
-          className="closing-card relative flex h-svh min-h-[600px] flex-col overflow-hidden px-6 pb-6 pt-20 transition-colors duration-700 ease-in-out shadow-[0_-30px_80px_rgba(0,0,0,0.22)] md:px-12"
+          style={{ backgroundColor: DARK }}
+          className="closing-card relative flex h-svh min-h-[600px] flex-col overflow-hidden px-6 pb-6 pt-20 text-white will-change-transform md:px-12"
         >
           <div className="my-auto">
             <Label tone="opacity-60">{contact.label}</Label>
@@ -355,12 +353,7 @@ const AboutPage = () => {
           <Link
             href="/contact"
             onClick={openContact}
-            onPointerEnter={() => setLit(true)}
-            onPointerLeave={() => setLit(false)}
-            onFocus={() => setLit(true)}
-            onBlur={() => setLit(false)}
-            style={{ backgroundColor: lit ? DARK : "#ffffff", color: lit ? "#ffffff" : DARK }}
-            className="absolute bottom-24 right-6 z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full text-[0.95rem] font-medium transition-colors duration-700 ease-in-out md:right-12 md:h-32 md:w-32"
+            className="peer absolute bottom-24 right-6 z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-[#010101] text-[0.95rem] font-medium md:right-12 md:h-32 md:w-32"
           >
             Say hello
             <span className="mt-1 text-[0.6rem] font-normal opacity-60">click me</span>
@@ -376,6 +369,12 @@ const AboutPage = () => {
               Back to top <span aria-hidden="true">↑</span>
             </button>
           </div>
+
+          {/* Inverts the card on hover. Only its opacity animates, so nothing is repainted. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-30 invisible bg-white opacity-0 mix-blend-difference transition-[opacity,visibility] duration-500 ease-in-out peer-hover:visible peer-hover:opacity-100 peer-focus-visible:visible peer-focus-visible:opacity-100"
+          />
         </div>
       </section>
     </main>
