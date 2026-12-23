@@ -5,6 +5,7 @@ import InfiniteCarousel from "@/components/InfiniteCarousel";
 import TextReveal from "@/components/TextReveal";
 import gsap, { useGSAP } from "@/libs/gsap";
 import { projects } from "@/data/projects";
+import Achievements from "@/components/Achievements";
 
 const SANS = "font-[family-name:var(--font-inter)]";
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
@@ -83,6 +84,7 @@ export default function Home() {
     }`;
 
   return (
+    <>
     <main ref={rootRef} className="relative h-svh w-full overflow-hidden">
       <div
         className={`pointer-events-none absolute left-0 top-[6.5rem] z-10 px-6 transition-all duration-700 motion-reduce:transition-none md:px-12 ${EASE} ${
@@ -157,5 +159,9 @@ export default function Home() {
         </div>
       </footer>
     </main>
+    <Achievements />
+    </>
+    
+
   );
 }

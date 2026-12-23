@@ -1,10 +1,26 @@
 "use client";
 import gsap from "@/libs/gsap";
 import { useRouter } from "next/navigation";
-import { useCallback, useRef } from "react";
+import { useCallback } from "react";
 
 const STRIP_COUNT = 16;
 const OVERLAY_ID = "page-transition-overlay";
+const ROUTE_TIMEOUT_MS = 5000;
+
+let isTransitioning = false;
+let activeRafId = 0;
+let activeTimerId = 0;
+
+const clearPendingTimers = () => {
+  if (activeRafId) {
+    cancelAnimationFrame(activeRafId);
+    activeRafId = 0;
+  }
+  if (activeTimerId) {
+    clearTimeout(activeTimerId);
+    activeTimerId = 0;
+  }
+};
 
 const removeOverlay = () => {
   if (typeof document === "undefined") return;
@@ -42,15 +58,76 @@ const createStrips = () => {
   return overlay;
 };
 
+const revealStrips = (strips) => {
+  clearPendingTimers();
+
+  // Flip the origin instantly (don't tween it)
+  gsap.set(strips, { transformOrigin: "top" });
+
+  // Reveal the new page (strips collapse toward the top)
+  gsap.to(strips, {
+    scaleY: 0,
+    duration: 0.7,
+    ease: "power3.inOut",
+    delay: 0.08,
+    stagger: {
+      each: 0.06,
+      from: "edges",
+    },
+    onComplete: () => {
+      removeOverlay();
+      isTransitioning = false;
+    },
+  });
+};
+
+const waitForRouteCommit = (targetPath, prevMain, onReady) => {
+  // Wait until Next.js commits the new URL AND mounts the new route's <main>
+  // (so suspended <Suspense fallback={null}> shells never reveal a blank screen).
+  const check = () => {
+    const nextMain = document.querySelector("main");
+    if (
+      window.location.pathname === targetPath &&
+      nextMain &&
+      nextMain !== prevMain
+    ) {
+      activeRafId = requestAnimationFrame(() => {
+        activeRafId = requestAnimationFrame(onReady);
+      });
+      return;
+    }
+    activeRafId = requestAnimationFrame(check);
+  };
+
+  activeRafId = requestAnimationFrame(check);
+  activeTimerId = setTimeout(onReady, ROUTE_TIMEOUT_MS);
+};
+
 const useViewTransition = () => {
   const router = useRouter();
-  const isAnimating = useRef(false);
+
+  const prefetch = useCallback(
+    (href) => {
+      if (!href || href.startsWith("#")) return;
+      router.prefetch(href);
+    },
+    [router],
+  );
 
   const navigateTo = useCallback(
     (href) => {
       // Ignore clicks while a transition is already running
-      if (isAnimating.current) return;
-      isAnimating.current = true;
+      if (isTransitioning) return;
+      isTransitioning = true;
+      clearPendingTimers();
+
+      const targetPath = new URL(href, window.location.origin).pathname;
+      const alreadyOnRoute = window.location.pathname === targetPath;
+
+      // Start fetching the target route immediately while the curtain closes
+      if (!alreadyOnRoute) {
+        router.prefetch(href);
+      }
 
       const overlay = createStrips();
       const strips = Array.from(overlay.children);
@@ -65,33 +142,21 @@ const useViewTransition = () => {
           from: "edges",
         },
         onComplete: () => {
+          if (alreadyOnRoute) {
+            revealStrips(strips);
+            return;
+          }
+
+          const prevMain = document.querySelector("main");
           router.push(href);
-
-          // Flip the origin instantly (don't tween it)
-          gsap.set(strips, { transformOrigin: "top" });
-
-          // Reveal the new page (strips collapse toward the top)
-          gsap.to(strips, {
-            scaleY: 0,
-            duration: 0.7,
-            ease: "power3.inOut",
-            delay: 0.12,
-            stagger: {
-              each: 0.06,
-              from: "edges",
-            },
-            onComplete: () => {
-              removeOverlay();
-              isAnimating.current = false;
-            },
-          });
+          waitForRouteCommit(targetPath, prevMain, () => revealStrips(strips));
         },
       });
     },
     [router],
   );
 
-  return { navigateTo };
+  return { navigateTo, prefetch };
 };
 
 export default useViewTransition;

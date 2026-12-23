@@ -101,18 +101,23 @@ const onLeave = () => {
   titleRef.current?.reverse(TEXT_LEAVE_SPEED);
 };
 
-  const { navigateTo } = useViewTransition();
+  const { navigateTo, prefetch } = useViewTransition();
+
+  const handleEnter = () => {
+    prefetch(`/project/${project.slug}`);
+    onEnter();
+  };
 
   const handleClick = () => {
     // Navigate to the project page with a transition effect
     navigateTo(`/project/${project.slug}`);
-  }
+  };
 
   return (
     <div
       ref={cardRef}
       onClick={handleClick}
-      onMouseEnter={onEnter}
+      onMouseEnter={handleEnter}
       onMouseLeave={onLeave}
       style={{
         width: CARD_W,
