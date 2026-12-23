@@ -10,13 +10,13 @@ export const projects = [
     role: "Full-Stack Development, UI Design",
     description: "A streetwear marketplace where every size and colour has its own story: stock, price and images.",
     longDescription: "Streetwear is never just a T-shirt. It comes in a size, a colour and a drop you don't want to miss. Snitch was imagined as a shared marketplace where sellers could bring their apparel and buyers could explore it through a dark, editorial storefront.\n\nA seller lists a piece with all its size and colour variants. A buyer searches, filters and finds the one, then adds it to the cart or goes straight to Buy Now and pays through Razorpay. The story ends well on both sides: the buyer gets a confirmation and the seller gets an itemised alert.\n\nBehind the curtain, React 19 talks to an Express 5 and MongoDB API. Stock is deducted atomically, and if any item fails, the whole deduction is rolled back. Payment signatures are verified on the server, while JWT cookies, Google OAuth, OTP recovery and rate limiting stand guard over every account.",
-    coverImage: "https://images.unsplash.com/photo-1453133451515-5ff7c1d0d63c?auto=format&fit=crop&w=1600&q=80",
-    heroImage: "https://images.unsplash.com/photo-1453133451515-5ff7c1d0d63c?auto=format&fit=crop&w=1600&q=80",
+    coverImage: "/projects/snitch/cover.webp",
+    heroImage: "/projects/snitch/hero.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80"
+      "/projects/snitch/gallery-1-home.webp",
+      "/projects/snitch/gallery-2-checkout.webp",
+      "/projects/snitch/gallery-3-products.webp",
+      "/projects/snitch/gallery-4-variants.webp",
     ],
     tags: [
       "React",
@@ -71,7 +71,7 @@ export const projects = [
       "React Flow"
     ],
     liveUrl: "",
-    githubUrl: "",
+    githubUrl: "https://github.com/Darshanwalher/dionysus",
     team: [
       "Darshan Walher",
       "Fiza Shaikh",
@@ -113,7 +113,7 @@ export const projects = [
       "React Flow"
     ],
     liveUrl: "",
-    githubUrl: ""
+    githubUrl: "https://github.com/Darshanwalher/Fuzzie"
   },
   {
     id: 4,

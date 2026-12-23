@@ -97,7 +97,7 @@ export default function HoverImagePreview({ projects, activeSlug }) {
         {projects.map((p) => (
           <img
             key={p.slug}
-            src={p.coverImage.replace("w=1600", "w=600")}
+            src={p.heroImage.replace("w=1600", "w=600")}
             alt=""
             decoding="async"
             className={`absolute inset-0 h-full w-full object-cover transition-[opacity,scale] ease-[cubic-bezier(0.22,1,0.36,1)] ${
