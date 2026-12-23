@@ -13,8 +13,8 @@ import { about } from "@/data/about";
 const SANS = "font-[family-name:var(--font-inter)]";
 const MONO = "font-[family-name:var(--font-jetbrains-mono)]";
 
-// Last section colour. Other options: #0f0f0f, #161616, #1c1c1c
-const SHADE = "#141414";
+// Original dark colour of the last section
+const DARK = "#010101";
 
 const SECTION = "border-t border-[#010101] px-6 py-24 md:px-12 lg:py-28";
 const GRID = "grid gap-6 lg:grid-cols-12 lg:gap-x-8";
@@ -72,6 +72,8 @@ function ToolColumn({ group }) {
 
 const AboutPage = () => {
   const containerRef = useRef(null);
+  // true while "Say hello" is hovered or focused
+  const [lit, setLit] = useState(false);
   const { navigateTo } = useViewTransition();
   const { hero, story, drive, toolkit, funFact, contact } = about;
 
@@ -321,11 +323,11 @@ const AboutPage = () => {
       {/* 06 SAY HELLO: fits in one screen */}
       <section id="contact" className="relative z-10">
         <div
-          style={{ backgroundColor: SHADE }}
-          className="closing-card relative flex h-svh min-h-[600px] flex-col overflow-hidden px-6 pb-6 pt-20 text-white shadow-[0_-30px_80px_rgba(0,0,0,0.22)] md:px-12"
+          style={{ backgroundColor: lit ? "#ffffff" : DARK, color: lit ? DARK : "#ffffff" }}
+          className="closing-card relative flex h-svh min-h-[600px] flex-col overflow-hidden px-6 pb-6 pt-20 transition-colors duration-700 ease-in-out shadow-[0_-30px_80px_rgba(0,0,0,0.22)] md:px-12"
         >
           <div className="my-auto">
-            <Label tone="text-white/60">{contact.label}</Label>
+            <Label tone="opacity-60">{contact.label}</Label>
 
             <div className="mt-5">
               <TextReveal
@@ -337,32 +339,39 @@ const AboutPage = () => {
                 duration={1.1}
               >
                 {/* leading 1.1 stops the g's being cut off */}
-                <h2 className="max-w-[12ch] text-[clamp(2.5rem,min(8vw,12vh),7rem)] font-medium leading-[1.1] tracking-[-0.045em]">
+                <h2 className="max-w-[12ch] text-inherit text-[clamp(2.5rem,min(8vw,12vh),7rem)] font-medium leading-[1.1] tracking-[-0.045em]">
                   {contact.title}
                 </h2>
               </TextReveal>
             </div>
 
-            <p data-fade className="mt-6 max-w-[52ch] text-[1.1rem] leading-[1.6] text-white/70">
-              {contact.text}
-            </p>
+            <div className="mt-6 opacity-70">
+              <p data-fade className="max-w-[52ch] text-[1.1rem] leading-[1.6] text-inherit">
+                {contact.text}
+              </p>
+            </div>
           </div>
 
           <Link
             href="/contact"
             onClick={openContact}
-            style={{ color: SHADE }}
-            className="absolute bottom-24 right-6 z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-[0.95rem] font-medium md:right-12 md:h-32 md:w-32"
+            onPointerEnter={() => setLit(true)}
+            onPointerLeave={() => setLit(false)}
+            onFocus={() => setLit(true)}
+            onBlur={() => setLit(false)}
+            style={{ backgroundColor: lit ? DARK : "#ffffff", color: lit ? "#ffffff" : DARK }}
+            className="absolute bottom-24 right-6 z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full text-[0.95rem] font-medium transition-colors duration-700 ease-in-out md:right-12 md:h-32 md:w-32"
           >
             Say hello
             <span className="mt-1 text-[0.6rem] font-normal opacity-60">click me</span>
           </Link>
 
-          <div className="flex justify-end border-t border-white/15 pt-5 text-[0.85rem] text-white/60">
+          <div className="relative flex justify-end pt-5 text-[0.85rem]">
+            <span aria-hidden="true" className="absolute left-0 top-0 h-px w-full bg-current opacity-15" />
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="editorial-link relative z-20 cursor-pointer transition-colors duration-300 hover:text-white"
+              className="editorial-link relative z-20 cursor-pointer opacity-60 transition-opacity duration-300 hover:opacity-100"
             >
               Back to top <span aria-hidden="true">↑</span>
             </button>
