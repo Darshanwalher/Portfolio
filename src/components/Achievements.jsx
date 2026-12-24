@@ -136,12 +136,6 @@ export default function Achievements() {
       <dialog ref={viewer} data-lenis-prevent onClick={() => viewer.current.close()} className="m-auto max-h-none max-w-none cursor-zoom-out bg-transparent p-0 backdrop:bg-black/90">
         {shown && <img src={shown.image} alt={`${shown.award} certificate`} className="max-h-[92vh] max-w-[94vw] object-contain" />}
       </dialog>
-
-      <TextReveal trigger="scroll" scrollStart="top bottom" splitBy="chars" blur={0} skew={4} duration={0.9} stagger={0.025}>
-        <p className="pb-1 text-right text-[1.35rem] font-medium tracking-[-0.02em] text-[#5f5f5f] lg:text-[clamp(1.25rem,3vh,1.75rem)]">
-          {closing} →
-        </p>
-      </TextReveal>
     </section>
   );
 }
