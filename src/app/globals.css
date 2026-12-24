@@ -20,6 +20,14 @@ h4 {
 
 .intro-seen .intro-loader { display: none; }
 
+* {
+  scrollbar-width: none; /* Chrome, Edge, Firefox, newer Safari */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* older Safari */
+}
+
 
 html.lenis,
 html.lenis body {

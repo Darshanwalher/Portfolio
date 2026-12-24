@@ -12,6 +12,8 @@ const GROW = 1.7; // how wide the hovered column gets
 // Text keeps the narrowest column's width, so it never re-wraps while columns move
 const STEADY = "lg:w-[calc(100cqw/var(--parts)-3rem)]";
 
+const HINTS = ["psst… hover me", "go on, I dare you", "don’t leave me hanging"];
+
 export default function Achievements() {
   const root = useRef(null);
   const viewer = useRef(null);
@@ -35,14 +37,6 @@ export default function Achievements() {
       tl.from(".rule", { scaleX: 0, duration: 1.4, ease: "expo.inOut" })
         .from(".chapter-col", { clipPath: "inset(100% 0 0 0)", duration: 1.2, stagger: 0.12, clearProps: "clipPath" }, 0.3)
         .from(".item", { y: 40, opacity: 0, duration: 1, stagger: 0.05, clearProps: "transform,opacity" }, 0.6);
-
-      gsap.from(".closing", {
-        x: -60,
-        opacity: 0,
-        duration: 1.2,
-        ease: "expo.out",
-        scrollTrigger: { trigger: ".closing", start: "top 95%", once: true },
-      });
 
       // Mouse only: a soft light follows the cursor inside each column
       const mm = gsap.matchMedia();
@@ -72,7 +66,7 @@ export default function Achievements() {
       className={`flex w-full flex-col gap-8 border-t border-[#010101] bg-white px-6 py-16 text-[#010101] md:px-12 lg:h-svh lg:gap-[2vh] lg:overflow-hidden lg:pb-[2vh] lg:pt-24 ${SANS}`}
     >
       <TextReveal trigger="scroll" scrollStart="top 85%" splitBy="chars" blur={0} skew={5} duration={1.1}>
-        <h2 className="text-[clamp(2.5rem,6vw,5rem)] lg:text-[clamp(2rem,min(5vw,8vh),5rem)] font-medium leading-none tracking-[-0.045em]">{title}</h2>
+        <h2 className="text-[clamp(2.5rem,6vw,5rem)] lg:text-[clamp(2rem,min(5vw,8vh),5rem)] font-medium pb-1 leading-[1.15] tracking-[-0.045em]">{title}</h2>
       </TextReveal>
 
       <div className="chapters relative flex flex-1 flex-col lg:min-h-0 lg:flex-row lg:[container-type:inline-size]" style={{ "--parts": items.length - 1 + GROW }}>
@@ -97,15 +91,18 @@ export default function Achievements() {
             <div className="item relative -mx-4 h-72 lg:h-auto lg:min-h-0 lg:flex-1">
               <div className={`h-full overflow-hidden transition-[clip-path] duration-[900ms] lg:[clip-path:inset(0_0_100%_0)] lg:group-hover:[clip-path:inset(0_0_0%_0)] lg:group-focus-visible:[clip-path:inset(0_0_0%_0)] motion-reduce:transition-none ${EASE}`}>
                 <div className={`h-full w-full transition-[scale] duration-[900ms] lg:scale-125 lg:group-hover:scale-100 lg:group-focus-visible:scale-100 motion-reduce:transition-none ${EASE}`}>
-                  {item.image ? (
+                  {item.image && (
                     <button type="button" onClick={() => open(item)} aria-label={`View ${item.award} full size`} className="block h-full w-full cursor-zoom-in">
-                      <img src={item.image} alt={`${item.award} certificate`} loading="lazy" className="h-full w-full object-contain" />
+                      <img src={item.image} alt={`${item.award} certificate`} className="h-full w-full object-contain" />
                     </button>
-                  ) : (
-                    null
                   )}
                 </div>
               </div>
+
+              {/* Spinning "hover me" sticker, spins away once hovered */}
+              {/* <p aria-hidden="true" className="pointer-events-none absolute inset-0 hidden items-center justify-center text-[0.87rem] text-[#8a8a85] group-hover:invisible group-focus-visible:invisible lg:flex">
+                Turn the page
+              </p> */}
             </div>
 
             {/* Large chapter number rolls in behind the story */}
@@ -140,9 +137,11 @@ export default function Achievements() {
         {shown && <img src={shown.image} alt={`${shown.award} certificate`} className="max-h-[92vh] max-w-[94vw] object-contain" />}
       </dialog>
 
-      <p className="closing text-right text-[1.1rem] lg:text-[0.95rem] text-[#5f5f5f]">
-        {closing} <span aria-hidden="true" className="inline-block motion-safe:animate-pulse">→</span>
-      </p>
+      <TextReveal trigger="scroll" scrollStart="top bottom" splitBy="chars" blur={0} skew={4} duration={0.9} stagger={0.025}>
+        <p className="pb-1 text-right text-[1.35rem] font-medium tracking-[-0.02em] text-[#5f5f5f] lg:text-[clamp(1.25rem,3vh,1.75rem)]">
+          {closing} →
+        </p>
+      </TextReveal>
     </section>
   );
 }
