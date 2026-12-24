@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import "./globals.css";
 import SmoothScroller from "@/components/SmoothScroller";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import Loader from "@/components/Loader";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,6 +31,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <Navbar />
         <SmoothScroller>
+          <Loader />
           {children}
         </SmoothScroller>
       </body>

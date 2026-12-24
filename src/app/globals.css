@@ -18,6 +18,8 @@ h4 {
   font-family: var(--font-sans);
 }
 
+.intro-seen .intro-loader { display: none; }
+
 
 html.lenis,
 html.lenis body {
