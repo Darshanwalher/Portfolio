@@ -16,7 +16,9 @@ const MONO = "font-[family-name:var(--font-jetbrains-mono)]";
 // Original dark colour of the last section
 const DARK = "#010101";
 
-const SECTION = "border-t border-[#010101] px-6 py-24 md:px-12 lg:py-28";
+const SECTION = "px-6 py-24 md:px-12 lg:py-28";
+// Soft rounded panel that separates chapters instead of a line
+const PANEL = `${SECTION} rounded-[2.5rem] bg-[#f5f5f2]`;
 const GRID = "grid gap-6 lg:grid-cols-12 lg:gap-x-8";
 const BIG_TITLE =
   "text-[clamp(2.2rem,4.4vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.04em]";
@@ -108,7 +110,7 @@ function ToolColumn({ group }) {
 const AboutPage = () => {
   const containerRef = useRef(null);
   const { navigateTo } = useViewTransition();
-  const { hero, story, drive, toolkit, funFact, contact } = about;
+  const { hero, story, drive, experience, toolkit, funFact, contact } = about;
 
   const openContact = (e) => {
     // Let Ctrl/Cmd-click still open a new tab
@@ -288,7 +290,7 @@ const AboutPage = () => {
       </section>
 
       {/* 02 WHAT DRIVES ME */}
-      <section className={SECTION}>
+      <section className={PANEL}>
         <ChapterHeader label={drive.label} title={drive.title} />
 
         <div className={`mt-10 ${GRID}`}>
@@ -319,10 +321,51 @@ const AboutPage = () => {
         </ol>
       </section>
 
-      {/* 03 JOURNEY */}
-      <JourneySection />
+      {/* 03 EXPERIENCE */}
+      <section className={SECTION}>
+        <ChapterHeader label={experience.label} title={experience.company} />
 
-      {/* 04 TOOLKIT */}
+        <div className={`mt-12 ${GRID}`}>
+          <div data-fade className="self-start lg:sticky lg:top-28 lg:col-span-3">
+            <p className="text-[1.25rem] font-medium tracking-[-0.02em]">{experience.role}</p>
+            <Label className="mt-2">{experience.period}</Label>
+            <Label className="mt-1">{experience.place}</Label>
+          </div>
+
+          <div className="lg:col-span-9">
+            <dl data-stagger className="grid gap-8 sm:grid-cols-2">
+              {experience.stats.map((stat) => (
+                <div key={stat.label} data-item className="relative flex flex-col-reverse pt-4">
+                  <Line tone="bg-[#010101]" />
+                  <dt>
+                    <Label>{stat.label}</Label>
+                  </dt>
+                  <dd className="mb-1 text-[clamp(3rem,7vw,6rem)] font-medium leading-none tracking-[-0.055em]">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <ul data-stagger className="mt-12">
+              {experience.points.map((point) => (
+                <li key={point} data-item className="relative py-6">
+                  <Line />
+                  <p className="max-w-[62ch] text-[clamp(1.1rem,1.6vw,1.4rem)] leading-[1.55]">{point}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 04 JOURNEY */}
+      {/* The wrapper removes the line that JourneySection draws on top */}
+      <div className="rounded-[2.5rem] bg-[#f5f5f2] [&>section]:border-t-0!">
+        <JourneySection />
+      </div>
+
+      {/* 05 TOOLKIT */}
       <section className={SECTION}>
         <ChapterHeader label={toolkit.label} title={toolkit.title} />
 
@@ -336,8 +379,8 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* 05 FUN FACT */}
-      <section className={SECTION}>
+      {/* 06 FUN FACT */}
+      <section className={PANEL}>
         <ChapterHeader label={funFact.label} title={funFact.title} />
 
         <div data-stagger className={`mt-12 ${GRID}`}>
@@ -357,7 +400,7 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* 06 SAY HELLO: fits in one screen */}
+      {/* 07 SAY HELLO: fits in one screen */}
       <section id="contact" className="relative z-10">
         <div
           style={{ backgroundColor: DARK }}

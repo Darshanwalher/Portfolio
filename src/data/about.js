@@ -6,18 +6,18 @@ export const about = {
     label: "about / 00",
     title: "Hey, I'm Darshan Walher.",
     intro:
-      "A Computer Engineering student building things at the intersection of technology, creativity and problem-solving.",
+      "Full-Stack Engineer and AI Developer who designs, secures and ships products from the first idea to the cloud.",
     meta: [
-      { label: "studying", value: "Computer Engineering" },
-      { label: "focus", value: "Full-stack and AI products" },
+      { label: "studying", value: "B.E. Computer Engineering, 2027" },
+      { label: "focus", value: "Full-stack and AI engineering" },
       { label: "currently", value: "Building my next side project" },
     ],
   },
 
   story: {
     label: "01 / the story",
-    text: "Over the past few years, I've been exploring software development, from interactive web experiences to full-stack applications and AI-powered solutions. I enjoy turning ideas into real products, writing code that solves meaningful problems, and creating experiences that are as thoughtful on the inside as they are on the outside.",
-    note: `Across ${projects.length} projects, from marketplaces to AI platforms and cloud tooling, the goal has stayed the same.`,
+    text: "I’m a Full-Stack Engineer and AI Developer pursuing a B.E. in Computer Engineering, graduating in 2027. I work with microservices architecture, LangGraph-based AI agents and cloud-native deployment on AWS, and I have independently designed, secured and shipped distributed applications using React, Node.js, Docker and Kubernetes.",
+    note: `Across ${projects.length} projects and 300+ problems solved on LeetCode, the goal has stayed the same: turn ideas into products that are as thoughtful on the inside as they are on the outside.`,
   },
 
   drive: {
@@ -41,9 +41,26 @@ export const about = {
     ],
   },
 
+  experience: {
+    label: "03 / experience",
+    company: "Purple AI Lab Corporation",
+    role: "AI/ML Intern",
+    place: "Remote",
+    period: "Nov. 2025–Jan. 2026",
+    stats: [
+      { value: "50+", label: "application endpoints" },
+      { value: "92%", label: "validation accuracy" },
+    ],
+    points: [
+      "Built an AI-based vulnerability detection system as the sole engineer, collecting and labeling traffic data from 50+ application endpoints.",
+      "Trained and compared Random Forest, Logistic Regression and XGBoost classifiers, deploying the best model at 92% validation accuracy.",
+      "Documented vulnerability findings in structured reports and presented results to the founding team after each 2-week Agile sprint.",
+    ],
+  },
+
   // The year columns are built from src/data/projects.js automatically.
   journey: {
-    label: "03 / the journey",
+    label: "04 / the journey",
     title: "From first models to full platforms.",
     now: {
       title: "Now",
@@ -56,7 +73,7 @@ export const about = {
   },
 
   toolkit: {
-    label: "04 / toolkit",
+    label: "05 / toolkit",
     title: "The tools I reach for.",
     groups: [
       {
@@ -79,7 +96,7 @@ export const about = {
   },
 
   funFact: {
-    label: "05 / fun fact",
+    label: "06 / fun fact",
     title: "When I'm not coding, you'll probably find me…",
     items: [
       { tag: "dsa", text: "Solving DSA problems" },
@@ -89,13 +106,13 @@ export const about = {
   },
 
   contact: {
-    label: "06 / say hello",
+    label: "07 / say hello",
     title: "Let's build something worth remembering.",
     text: "I'm always excited about new challenges, learning something unfamiliar, and collaborating with people who love building things that matter.",
-    email: "darshanwalher21@gmail.com", // TODO: add your email. The email link and Say hello button appear once this is set.
+    email: "darshanwalher21@gmail.com",
     links: [
       { label: "GitHub", href: "https://github.com/Darshanwalher" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/darshanwalher" }, // TODO: add your LinkedIn URL
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/darshanwalher" },
     ],
   },
 };
