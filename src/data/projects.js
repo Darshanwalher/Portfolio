@@ -149,7 +149,7 @@ export const projects = [
       "JWT"
     ],
     liveUrl: "https://resume-builder-chi-flame.vercel.app/",
-    githubUrl: ""
+    githubUrl: "https://github.com/Darshanwalher/resume_builder"
   },
   {
     id: 5,
@@ -183,7 +183,7 @@ export const projects = [
       "Model Context Protocol"
     ],
     liveUrl: "",
-    githubUrl: ""
+    githubUrl: "https://github.com/Darshanwalher/tiny_cats"
   },
   {
     id: 6,
@@ -216,7 +216,7 @@ export const projects = [
       "Google Gemini"
     ],
     liveUrl: "https://code-reviewer-1-n39t.onrender.com",
-    githubUrl: ""
+    githubUrl: "https://github.com/Darshanwalher/Code_Reviewer"
   },
   {
     id: 7,
@@ -254,7 +254,7 @@ export const projects = [
       "LangGraph"
     ],
     liveUrl: "",
-    githubUrl: ""
+    githubUrl: "https://github.com/Darshanwalher/Backend/tree/master/Capstone"
   },
   {
     id: 8,
@@ -288,7 +288,7 @@ export const projects = [
       "Workbox"
     ],
     liveUrl: "https://pwa-progressive-web-app.vercel.app/",
-    githubUrl: "https://github.com/Darshanwalher/PWA---Progressive-Web-App"
+    githubUrl: "https://github.com/Darshanwalher/PWA---Progressive-Web-App."
   },
   {
     id: 9,
@@ -322,7 +322,7 @@ export const projects = [
       "Spotify API"
     ],
     liveUrl: "https://spotify-song-recommendation-system.onrender.com",
-    githubUrl: ""
+    githubUrl: "https://github.com/Darshanwalher/song_recommendation_system"
   },
   {
     id: 10,
@@ -356,7 +356,7 @@ export const projects = [
       "TextBlob"
     ],
     liveUrl: "https://whatsapp-data-insights.onrender.com/",
-    githubUrl: ""
+    githubUrl: "https://github.com/Darshanwalher/whatsapp-data-insights"
   },
   {
     id: 11,
@@ -393,7 +393,7 @@ export const projects = [
       "Cohere"
     ],
     liveUrl: "",
-    githubUrl: ""
+    githubUrl: "https://github.com/Darshanwalher/Backend/tree/master/AI_Battale_arena"
   },
   {
     id: 12,
@@ -429,6 +429,6 @@ export const projects = [
       "Tavily"
     ],
     liveUrl: "https://perolexity.onrender.com",
-    githubUrl: ""
+    githubUrl: "https://github.com/Darshanwalher/Backend/tree/master/perplexity"
   }
 ];

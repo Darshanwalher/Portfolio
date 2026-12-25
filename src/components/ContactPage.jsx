@@ -42,6 +42,8 @@ export default function ContactPage() {
   const { title, chapters, ending, topics, email, links } = contact;
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
+  const [sent, setSent] = useState(false);
+  const formRef = useRef(null);
   const last = chapters.length - 1;
   const moved = useRef(false);
   const active = topics.indexOf(topic);
@@ -155,8 +157,22 @@ export default function ContactPage() {
     const subject = `${topic} from ${data.get("name")}`;
     const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus(ending);
+    setSent(true);
   };
+
+  const restart = () => {
+    formRef.current.reset();
+    setName("");
+    setFilled(0);
+    setSent(false);
+    go(0);
+  };
+
+  const blank = (value, hint) => (
+    <span className={`border-b-2 pb-0.5 transition-colors duration-500 ${SANS} ${value ? "border-(--fg) text-(--fg)" : "border-(--line) text-(--muted)/60"}`}>
+      {value || hint}
+    </span>
+  );
 
   const copy = async () => {
     try {
@@ -193,6 +209,11 @@ export default function ContactPage() {
             <div data-in className="mt-6 min-h-24">
               <p className="chapter max-w-[34ch] text-[1.35rem] leading-[1.5] text-(--muted)" aria-live="polite">{chapters[step].story}</p>
             </div>
+            {/* The visitor's story writes itself as they go */}
+            <p data-in className="mt-6 max-w-[30ch] rounded-[1.75rem] bg-(--soft) p-6 text-[1.25rem] font-medium leading-[2] tracking-[-0.02em]">
+              Hi Darshan, I’m {blank(name, "your name")} and I’m here about{" "}
+              {blank(step > 0 ? (topic === "Hello" ? "saying hello" : topic.toLowerCase()) : "", "something good")}.
+            </p>
           </div>
 
           <ul>
@@ -221,11 +242,24 @@ export default function ContactPage() {
           </ul>
         </section>
 
-        <section className="panel group/panel relative flex items-center overflow-hidden rounded-2xl bg-(--soft) p-6 md:p-12 lg:col-span-6 lg:col-start-7">
+        <section className="panel group/panel relative isolate flex items-center overflow-hidden rounded-[2.5rem] bg-[#f3eee3] bg-[radial-gradient(60%_60%_at_90%_0%,rgba(255,255,255,0.8),transparent)] text-[#1d1b16] [--bg:#fbf9f4] [--fg:#1d1b16] [--muted:#6f695c] [--line:#d8d0bf] p-6 md:p-12 lg:col-span-6 lg:col-start-7">
           {/* Progress line and cursor light */}
           <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-[3px] origin-left bg-[#1f8a4c] transition-transform duration-700 ${EASE}`} style={{ transform: `scaleX(${filled / 3})` }} />
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/panel:opacity-100 bg-[radial-gradient(320px_circle_at_var(--mx)_var(--my),color-mix(in_srgb,var(--fg)_6%,transparent),transparent)]" />
-          <form onSubmit={submit} onInput={track} onInvalid={shake} className="relative w-full">
+          {/* Giant chapter number behind the form */}
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -right-4 -z-10 opacity-[0.06]">
+            <p className="chapter text-[20rem] font-medium leading-none tracking-[-0.08em]">{step + 1}</p>
+          </div>
+          <form ref={formRef} inert={sent} onSubmit={submit} onInput={track} onInvalid={shake} className="relative w-full">
+            <div data-in className="mb-8 flex gap-2">
+              {chapters.map((c, i) => (
+                <button key={c.label} type="button" aria-label={c.label} disabled={i >= step} onClick={() => go(i)} className="h-4 flex-1 cursor-pointer py-1.5 disabled:cursor-default">
+                  <span className="block h-full overflow-hidden rounded-full bg-(--line)">
+                    <span className={`block h-full origin-left bg-(--fg) transition-transform duration-700 ${EASE} ${i <= step ? "scale-x-100" : "scale-x-0"}`} />
+                  </span>
+                </button>
+              ))}
+            </div>
             <div data-in className="min-h-24">
               <p className={`chapter ${LABEL}`}>Chapter {step + 1} of {chapters.length} · {chapters[step].label}</p>
               <h2 className={`chapter mt-3 text-[clamp(1.6rem,2.6vw,2.25rem)] font-medium tracking-[-0.035em] ${SANS}`}>
@@ -275,6 +309,21 @@ export default function ContactPage() {
             )}
             <p data-in role="status" className="mt-4 min-h-6 text-[0.9rem] text-(--muted)">{status}</p>
           </form>
+
+          <div
+            inert={!sent}
+            className={`absolute inset-0 z-10 flex flex-col items-start justify-center gap-6 bg-[#1f4d3a] p-6 text-[#f6f1e6] transition-[clip-path,visibility] duration-[1100ms] ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none md:p-12 ${
+              sent ? "visible [clip-path:circle(150%_at_50%_80%)]" : "invisible [clip-path:circle(0%_at_50%_80%)]"
+            }`}
+          >
+            <p className="text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.05em]">
+              Almost there{name ? `, ${name}` : ""}.
+            </p>
+            <p role="status" className="max-w-[36ch] text-[1.15rem] leading-[1.6] text-[#f6f1e6]/75">{sent ? ending : ""}</p>
+            <button type="button" onClick={restart} className="cursor-pointer rounded-full border border-[#f6f1e6] px-6 py-3 text-[0.9rem] transition-colors duration-300 hover:bg-[#f6f1e6] hover:text-[#1f4d3a]">
+              Write another
+            </button>
+          </div>
         </section>
       </div>
     </main>
