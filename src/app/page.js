@@ -125,29 +125,6 @@ export default function Home() {
         { scale: 1, ease: "none", scrollTrigger: { trigger: ".ending", start: "top bottom", end: "bottom bottom", scrub: true } }
       );
 
-      // Mouse only: the button leans towards the cursor
-      const mm = gsap.matchMedia();
-      mm.add("(hover: hover) and (pointer: fine)", () => {
-        const button = rootRef.current.querySelector(".hello-button");
-        const x = gsap.quickTo(button, "x", { duration: 0.8, ease: "power3" });
-        const y = gsap.quickTo(button, "y", { duration: 0.8, ease: "power3" });
-        const move = (e) => {
-          const r = button.getBoundingClientRect();
-          x((e.clientX - r.left - r.width / 2) * 0.35);
-          y((e.clientY - r.top - r.height / 2) * 0.35);
-        };
-        const leave = () => {
-          x(0);
-          y(0);
-        };
-        button.addEventListener("pointermove", move);
-        button.addEventListener("pointerleave", leave);
-        return () => {
-          button.removeEventListener("pointermove", move);
-          button.removeEventListener("pointerleave", leave);
-        };
-      });
-
       return () => split.revert();
     },
     { scope: rootRef }
@@ -311,7 +288,7 @@ export default function Home() {
       </div>
 
       {/* CHAPTER 4: NEXT */}
-      <section className="ending relative isolate mt-16 flex min-h-[75svh] flex-col justify-between gap-8 rounded-t-[2rem] bg-[#010101] px-6 py-12 text-white md:px-12">
+      <section className="ending relative isolate mt-16 overflow-hidden flex min-h-[75svh] flex-col justify-between gap-8 rounded-t-[2rem] bg-[#010101] px-6 py-12 text-white md:px-12">
         <Chapter tone="text-white/60">chapter 4 · next</Chapter>
         <TextReveal trigger="scroll" scrollStart="top 85%" splitBy="lines" blur={0} skew={3} duration={1.1}>
           <h2 className="max-w-[14ch] text-[clamp(2.5rem,7vw,6.5rem)] font-medium leading-[1.1] tracking-[-0.05em]">
@@ -321,15 +298,15 @@ export default function Home() {
         <Link
           href="/about"
           onClick={openAbout}
-          className="hello-button peer flex h-36 w-36 flex-col items-center justify-center self-end rounded-full bg-white text-center text-[0.95rem] font-medium text-[#010101]"
+          className="hello-button peer flex h-36 w-36 flex-col items-center justify-center self-end rounded-full bg-white text-center text-[0.95rem] font-medium text-[#010101] transition-[scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 focus-visible:scale-110"
         >
           Know about me
           <span className="mt-1 text-[0.6rem] font-normal opacity-60">click here</span>
         </Link>
-        {/* Same colour flip as the About page button */}
+        {/* A circle grows from the button and flips the colours it passes over */}
         <span
           aria-hidden="true"
-          className="pointer-events-none invisible absolute inset-0 bg-white opacity-0 mix-blend-difference transition-[opacity,visibility] duration-500 peer-hover:visible peer-hover:opacity-100 peer-focus-visible:visible peer-focus-visible:opacity-100"
+          className="pointer-events-none invisible absolute bottom-[7.5rem] right-[6rem] z-30 h-[300vmax] w-[300vmax] translate-x-1/2 translate-y-1/2 scale-0 rounded-full bg-white mix-blend-difference transition-[scale,visibility] duration-[1100ms] ease-[cubic-bezier(0.76,0,0.24,1)] will-change-transform peer-hover:visible peer-hover:scale-100 peer-focus-visible:visible peer-focus-visible:scale-100 motion-reduce:transition-none md:right-[7.5rem]"
         />
       </section>
     </main>

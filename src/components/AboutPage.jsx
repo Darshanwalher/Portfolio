@@ -20,6 +20,41 @@ const SECTION = "border-t border-[#010101] px-6 py-24 md:px-12 lg:py-28";
 const GRID = "grid gap-6 lg:grid-cols-12 lg:gap-x-8";
 const BIG_TITLE =
   "text-[clamp(2.2rem,4.4vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.04em]";
+// The file lives in /public, so its web address starts at "/"
+const RESUME = "/darshanResume.pdf";
+const EASE = "ease-[cubic-bezier(0.76,0,0.24,1)]";
+
+// Black strips rise, the words roll over and the arrow drops through
+const ResumeButton = () => (
+  <a
+    href={RESUME}
+    download="Darshan-Walher-Resume.pdf"
+    className="group relative inline-flex items-center gap-5 overflow-hidden rounded-full border border-[#010101] py-2 pl-7 pr-2 transition-[scale] duration-300 active:scale-95"
+  >
+    <span aria-hidden="true" className="absolute inset-0 flex">
+      {[0, 60, 120, 60, 0].map((delay, i) => (
+        <span
+          key={i}
+          style={{ transitionDelay: `${delay}ms` }}
+          className={`-mr-px flex-1 origin-bottom scale-y-0 bg-[#010101] transition-[scale] duration-500 group-hover:scale-y-100 group-focus-visible:scale-y-100 ${EASE}`}
+        />
+      ))}
+    </span>
+    <span className="relative block h-6 overflow-hidden leading-6">
+      <span className={`block transition-[translate] duration-500 group-hover:-translate-y-6 group-focus-visible:-translate-y-6 ${EASE}`}>
+        <span className={`block ${SANS}!`}>Download résumé</span>
+        <span aria-hidden="true" className={`block text-white ${SANS}!`}>Download résumé</span>
+      </span>
+    </span>
+    <span aria-hidden="true" className="relative block h-11 w-11 overflow-hidden rounded-full bg-[#010101] text-white transition-colors duration-500 group-hover:bg-white group-hover:text-[#010101] group-focus-visible:bg-white group-focus-visible:text-[#010101]">
+      <span className={`relative block transition-[translate] duration-500 group-hover:translate-y-11 group-focus-visible:translate-y-11 ${EASE}`}>
+        <span className="flex h-11 items-center justify-center">↓</span>
+        <span className="absolute inset-x-0 -top-11 flex h-11 items-center justify-center">↓</span>
+      </span>
+    </span>
+  </a>
+);
+
 const ROMAN = ["i.", "ii.", "iii.", "iv.", "v."];
 
 const Label = ({ children, className = "", tone = "text-[#6b6b6b]" }) => (
@@ -168,13 +203,13 @@ const AboutPage = () => {
           { rotate: 6, transformOrigin: "0% 100%" },
           {
             rotate: 0,
-            ease: "none",
+            ease: "power1.out",
             force3D: true,
             scrollTrigger: {
               trigger: card.parentElement,
               start: "top bottom",
-              end: "top 25%",
-              scrub: true,
+              end: "top 10%",
+              scrub: 0.8,
             },
           }
         );
@@ -213,6 +248,10 @@ const AboutPage = () => {
               {hero.intro}
             </p>
           </TextReveal>
+        </div>
+
+        <div className="hero-fade mt-10">
+          <ResumeButton />
         </div>
 
         <div className="mt-16">
@@ -353,7 +392,7 @@ const AboutPage = () => {
           <Link
             href="/contact"
             onClick={openContact}
-            className="peer absolute bottom-24 right-6 z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-[#010101] text-[0.95rem] font-medium md:right-12 md:h-32 md:w-32"
+            className="peer absolute bottom-24 right-6 z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-[#010101] text-[0.95rem] font-medium transition-[scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 focus-visible:scale-110 md:right-12 md:h-32 md:w-32"
           >
             Say hello
             <span className="mt-1 text-[0.6rem] font-normal opacity-60">click me</span>
@@ -370,10 +409,11 @@ const AboutPage = () => {
             </button>
           </div>
 
-          {/* Inverts the card on hover. Only its opacity animates, so nothing is repainted. */}
+          {/* A circle grows from the button and flips the colours it passes over.
+              It only scales, so the browser never repaints the card. */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-30 invisible bg-white opacity-0 mix-blend-difference transition-[opacity,visibility] duration-500 ease-in-out peer-hover:visible peer-hover:opacity-100 peer-focus-visible:visible peer-focus-visible:opacity-100"
+            className="pointer-events-none invisible absolute bottom-[9.5rem] right-[5rem] z-30 h-[300vmax] w-[300vmax] translate-x-1/2 translate-y-1/2 scale-0 rounded-full bg-white mix-blend-difference transition-[scale,visibility] duration-[1100ms] ease-[cubic-bezier(0.76,0,0.24,1)] will-change-transform peer-hover:visible peer-hover:scale-100 peer-focus-visible:visible peer-focus-visible:scale-100 motion-reduce:transition-none md:bottom-[10rem] md:right-[7rem]"
           />
         </div>
       </section>
