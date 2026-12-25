@@ -242,7 +242,7 @@ export default function ContactPage() {
           </ul>
         </section>
 
-        <section className="panel group/panel relative isolate flex items-center overflow-hidden rounded-[2.5rem] bg-[#f3eee3] bg-[radial-gradient(60%_60%_at_90%_0%,rgba(255,255,255,0.8),transparent)] text-[#1d1b16] [--bg:#fbf9f4] [--fg:#1d1b16] [--muted:#6f695c] [--line:#d8d0bf] p-6 md:p-12 lg:col-span-6 lg:col-start-7">
+        <section className="panel group/panel relative isolate flex items-center overflow-hidden rounded-[2.5rem] bg-[#0c0c0c] bg-[radial-gradient(60%_60%_at_90%_0%,rgba(255,255,255,0.12),transparent)] text-white [--bg:#0c0c0c] [--fg:#fff] [--muted:#a3a39e] [--line:#333] p-6 md:p-12 lg:col-span-6 lg:col-start-7">
           {/* Progress line and cursor light */}
           <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-[3px] origin-left bg-[#1f8a4c] transition-transform duration-700 ${EASE}`} style={{ transform: `scaleX(${filled / 3})` }} />
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/panel:opacity-100 bg-[radial-gradient(320px_circle_at_var(--mx)_var(--my),color-mix(in_srgb,var(--fg)_6%,transparent),transparent)]" />
@@ -312,15 +312,15 @@ export default function ContactPage() {
 
           <div
             inert={!sent}
-            className={`absolute inset-0 z-10 flex flex-col items-start justify-center gap-6 bg-[#1f4d3a] p-6 text-[#f6f1e6] transition-[clip-path,visibility] duration-[1100ms] ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none md:p-12 ${
+            className={`absolute inset-0 z-10 flex flex-col items-start justify-center gap-6 bg-white p-6 text-[#010101] transition-[clip-path,visibility] duration-[1100ms] ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none md:p-12 ${
               sent ? "visible [clip-path:circle(150%_at_50%_80%)]" : "invisible [clip-path:circle(0%_at_50%_80%)]"
             }`}
           >
             <p className="text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.05em]">
               Almost there{name ? `, ${name}` : ""}.
             </p>
-            <p role="status" className="max-w-[36ch] text-[1.15rem] leading-[1.6] text-[#f6f1e6]/75">{sent ? ending : ""}</p>
-            <button type="button" onClick={restart} className="cursor-pointer rounded-full border border-[#f6f1e6] px-6 py-3 text-[0.9rem] transition-colors duration-300 hover:bg-[#f6f1e6] hover:text-[#1f4d3a]">
+            <p role="status" className="max-w-[36ch] text-[1.15rem] leading-[1.6] text-[#6b6b66]">{sent ? ending : ""}</p>
+            <button type="button" onClick={restart} className="cursor-pointer rounded-full border border-[#010101] px-6 py-3 text-[0.9rem] transition-colors duration-300 hover:bg-[#010101] hover:text-white">
               Write another
             </button>
           </div>
