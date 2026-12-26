@@ -10,19 +10,22 @@ export default function useLenis() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      // How quickly the page catches up each frame.
-      // Lower = silkier with more glide, higher = tighter. Try 0.07 to 0.12.
-      lerp: 0.085,
+      lerp: 0.07, // lower = silkier and longer glide, higher = tighter
+      wheelMultiplier: 0.9, // smaller steps per wheel notch
       smoothWheel: true,
+      syncTouch: false, // phones keep their own native momentum
     });
 
-    // Keep scroll animations in step with the smooth position
     lenis.on("scroll", ScrollTrigger.update);
 
-    // One shared animation loop for Lenis and GSAP
     const update = (time) => lenis.raf(time * 1000);
-    gsap.ticker.add(update);
+    // The third argument runs this first in every frame, so animations
+    // read the new scroll position instead of lagging one frame behind
+    gsap.ticker.add(update, false, true);
     gsap.ticker.lagSmoothing(0);
+
+    // Stops jumps when a phone's address bar shows or hides
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     return () => {
       gsap.ticker.remove(update);
