@@ -46,13 +46,13 @@ export const projects = [
     role: "Full-Stack Development (Team of Four)",
     description: "Connect a GitHub repository and watch an unfamiliar codebase turn into a map you can talk to.",
     longDescription: "Joining a large codebase can feel like landing in a new city at night, with no map and no one to ask. Our team of four set out to build that map.\n\nThe journey begins when you connect a repository. You can walk through its architecture, read a wiki that writes itself, and ask questions that come back with citations pointing to the code. Stuck in a team discussion? Call @dionysus into the chat.\n\nBeneath the streets, the code is chunked and embedded into Pinecone, and Gemini answers through a RAG pipeline. AssemblyAI turns meeting audio into action items, WebSockets bring the rooms to life, and dependency views raise a flag when imports run in circles.",
-    coverImage: "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
-    heroImage: "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
+    coverImage: "/projects/dionysus/cover.webp",
+    heroImage: "/projects/dionysus/hero.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80"
+      "/projects/dionysus/gallery-1-home.webp",
+      "/projects/dionysus/gallery-2-overview.webp",
+      "/projects/dionysus/gallery-4-health.webp",
+      "/projects/dionysus/gallery-5-wiki.webp"
     ],
     tags: [
       "AI",
@@ -90,13 +90,13 @@ export const projects = [
     role: "Full-Stack Development, UI Design",
     description: "Drag, connect, publish: a no-code canvas that moves work between your apps.",
     longDescription: "Copy this, paste that, notify the team, repeat. Fuzzie began with a wish to hand those chores between Google Drive, Slack, Discord and Notion to a workflow, without writing any code.\n\nYou start with a blank canvas. Drag in a trigger, add the actions, and draw the lines between them. Set up each step, give it a test run, and when it behaves, publish it.\n\nUnder the canvas, a React Flow editor makes sure the connections follow the rules. Clerk handles sign-in and syncs users to PostgreSQL through a webhook, Prisma 7 looks after the data, and OAuth links your Slack, Discord and Notion accounts.",
-    coverImage: "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
-    heroImage: "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
+    coverImage: "/projects/fuzzie/cover.webp",
+    heroImage: "/projects/fuzzie/hero.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80"
+      "/projects/fuzzie/gallery-1-home.webp",
+      "/projects/fuzzie/gallery-2-editor.webp",
+      "/projects/fuzzie/gallery-3-connections.webp",
+      "/projects/fuzzie/gallery-4-logs.webp",
     ],
     tags: [
       "Next.js",
@@ -126,13 +126,14 @@ export const projects = [
     role: "Full-Stack Development, UI Design",
     description: "From a blank page to an ATS-scored resume in eight guided steps.",
     longDescription: "Few things are as intimidating as a blank page with your own name at the top. AI Resume Builder turns that big task into small, friendly steps, with AI there to help you find the words.\n\nAn eight-step wizard walks beside you and auto-saves as you go. Gemini drafts your descriptions and summary, suggests skills and returns an ATS score. When your story reads right, pick one of three templates and export it to PDF.\n\nBehind the wizard are Next.js 16 and MongoDB, JWT sessions in HttpOnly cookies and bcrypt-hashed passwords. A true A4 preview prints through the browser, all inside a fully custom light and dark interface.",
-    coverImage: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-    heroImage: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
+    coverImage: "/projects/ai-resume-builder/cover.webp",
+    heroImage: "/projects/ai-resume-builder/hero.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80"
+      "/projects/ai-resume-builder/gallery-1-dashboard.webp",
+      "/projects/ai-resume-builder/gallery-2-details.webp",
+      "/projects/ai-resume-builder/gallery-3-education.webp",
+      "/projects/ai-resume-builder/gallery-4-ai-summary.webp",
+      "/projects/ai-resume-builder/gallery-5-preview.webp",
     ],
     tags: [
       "Next.js",
@@ -162,12 +163,14 @@ export const projects = [
     role: "Backend Development",
     description: "Finding the right cat for your lifestyle, for people and AI clients alike.",
     longDescription: "Every home has its own rhythm, and not every cat dances to it. Tiny Cats was built to match cat breeds to the way people actually live, and to let AI clients ask for the same advice.\n\nMaybe you have children, or a cosy apartment. Filter the breeds to suit, or request a consultation and meet your top five, each with a match score, pros and cons.\n\nBehind the matchmaking, an Express 5 and MongoDB API works with Gemini 2.5 Flash. A separate MCP server offers the recommendation tools with Zod-validated schemas, and the backend can also call on it as an MCP client.",
-    coverImage: "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
-    heroImage: "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
+    coverImage: "/projects/tiny-cats/cover.webp",
+    heroImage: "/projects/tiny-cats/hero.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80"
+      "/projects/tiny-cats/gallery-1-home.webp",
+      "/projects/tiny-cats/gallery-2-breeds.webp",
+      "/projects/tiny-cats/gallery-3-lifestyle-match.webp",
+      "/projects/tiny-cats/gallery-4-ask-gemini.webp",
+      "/projects/tiny-cats/gallery-5-add-cat.webp",
     ],
     tags: [
       "MCP",
@@ -196,12 +199,14 @@ export const projects = [
     role: "Full-Stack Development",
     description: "Paste your code and get the kind of review a senior engineer would write.",
     longDescription: "You've written the code. It runs. But a quiet voice asks, \"Would a senior engineer approve?\" AI Code Reviewer puts that second opinion just one paste away.\n\nDrop your code into the left pane. On the right, the review unfolds: the problem, the issues, a recommended fix and the improvements it brings.\n\nBehind the panes, React 19 and Express call Google Gemini, instructed to review like an engineer with seven years of experience who watches for security flaws, performance and clean design. A single Render app serves it all.",
-    coverImage: "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
-    heroImage: "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
+    coverImage: "/projects/ai-code-reviewer/cover.webp",
+    heroImage: "/projects/ai-code-reviewer/hero.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80"
+      "/projects/ai-code-reviewer/gallery-1-home.webp",
+      "/projects/ai-code-reviewer/gallery-2-reviewer.webp",
+      "/projects/ai-code-reviewer/gallery-3-suggestions.webp",
+      "/projects/ai-code-reviewer/gallery-4-history.webp",
+      "/projects/ai-code-reviewer/gallery-5-docs.webp",
     ],
     tags: [
       "React",
@@ -267,13 +272,15 @@ export const projects = [
     role: "Front-End Development, UI Design",
     description: "A task manager that installs like an app and keeps working offline.",
     longDescription: "The train enters a tunnel, the signal drops, and you still need to know what's next. TaskFlow was made on a simple belief: your to-do list should be there even when your connection is not.\n\nSet priorities and due dates, break big jobs into subtasks and pin what matters most. When the list grows, search or filter your way to the right task.\n\nUnder the hood are React 19 and Radix UI. Your data lives in localStorage with JSON backup, and a Workbox service worker keeps the app going offline.",
-    coverImage: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
-    heroImage: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80",
+    coverImage: "/projects/taskflow/cover.webp",
+    heroImage: "/projects/taskflow/hero.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80"
+      "/projects/taskflow/gallery-1-home.webp",
+      "/projects/taskflow/gallery-2-tasks.webp",
+      "/projects/taskflow/gallery-3-analytics.webp",
+      "/projects/taskflow/gallery-4-calendar.webp",
+      "/projects/taskflow/gallery-5-focus.webp",
+      "/projects/taskflow/gallery-6-plans.webp",
     ],
     tags: [
       "React",
@@ -301,12 +308,13 @@ export const projects = [
     role: "Machine Learning, App Development",
     description: "Pick one song you love and discover others that sound like it.",
     longDescription: "You know the moment: a song ends and you wish the next one felt just like it. Spotify Recommender starts with one track you love and follows where it leads.\n\nChoose your song and discover up to 10 similar ones, complete with cover art, artist details and previews where available.\n\nBehind the music, a K-Nearest Neighbors model compares danceability, energy, tempo and other audio features, while the Spotify Web API fills in the details.",
-    coverImage: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80",
-    heroImage: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80",
+    coverImage: "/projects/spotify-recommender/cover.webp",
+    heroImage: "/projects/spotify-recommender/hero.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80"
+      "/projects/spotify-recommender/gallery-1-home.webp",
+      "/projects/spotify-recommender/gallery-2-recommendations.webp",
+      "/projects/spotify-recommender/gallery-3-top-picks.webp",
+      "/projects/spotify-recommender/gallery-4-about.webp",
     ],
     tags: [
       "Python",
@@ -335,13 +343,15 @@ export const projects = [
     role: "Data Analysis, App Development",
     description: "Every group chat has a story. This dashboard reads it back to you.",
     longDescription: "Somewhere between the good mornings, the inside jokes and the late-night debates, every chat keeps a diary. It just looks like a wall of text.\n\nUpload a .txt or .zip export and the story appears: timelines, the liveliest people and busiest days, favourite emojis, word clouds, streaks and the mood of the conversation.\n\nBehind the pages, regular expressions parse the messages, even the multi-line ones, into Pandas, and TextBlob scores the sentiment.",
-    coverImage: "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
-    heroImage: "https://images.unsplash.com/photo-1503252947848-7338d3f92f31?auto=format&fit=crop&w=1600&q=80",
+    coverImage: "/projects/whatsapp-chat-analyzer/cover.webp",
+    heroImage: "/projects/whatsapp-chat-analyzer/hero.webp",
     gallery: [
-      "https://images.unsplash.com/photo-1453060113865-968cea1ad53a?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1639507986194-48ef61205b61?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=1600&q=80"
+      "/projects/whatsapp-chat-analyzer/gallery-1-welcome.webp",
+      "/projects/whatsapp-chat-analyzer/gallery-2-statistics.webp",
+      "/projects/whatsapp-chat-analyzer/gallery-3-timeline.webp",
+      "/projects/whatsapp-chat-analyzer/gallery-4-activity.webp",
+      "/projects/whatsapp-chat-analyzer/gallery-5-active-users.webp",
+      "/projects/whatsapp-chat-analyzer/gallery-6-emojis.webp",
     ],
     tags: [
       "Python",
