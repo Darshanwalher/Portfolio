@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap, { useGSAP } from "@/libs/gsap";
 import { contact } from "@/data/contact";
+import NameFooter from "./NameFooter";
 
 // The "!" beats the font rules that globals.css sets on h1, h2 and span
 const SANS = "font-[family-name:var(--font-inter)]!";
@@ -184,6 +185,7 @@ export default function ContactPage() {
   };
 
   return (
+    <>
     <main ref={root} className={`contact min-h-svh w-full bg-(--bg) text-(--fg) ${SANS}`}>
       <style>{THEME}</style>
 
@@ -326,6 +328,8 @@ export default function ContactPage() {
           </div>
         </section>
       </div>
+      <NameFooter />
     </main>
+    </>
   );
 }
