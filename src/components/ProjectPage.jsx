@@ -431,12 +431,28 @@ const ProjectPage = ({ project, nextProject }) => {
         {gallery.map((src, idx) => (
           <section key={src} className={SLIDE}>
             <div className={`${CARD} bg-[#141414]`}>
-              <img
-                decoding="async"
-                className="gallery-img h-full w-full object-cover will-change-transform"
-                src={src}
-                alt={`${project.title} preview ${idx + 1}`}
-              />
+              <div className="gallery-img relative h-full w-full will-change-transform">
+                {/* Each side repeats the image's outermost edge, so the background continues */}
+                {["left", "right"].map((side) => (
+                  <div
+                    key={side}
+                    aria-hidden="true"
+                    className={`absolute inset-y-0 w-1/2 ${side === "left" ? "left-0" : "right-0"}`}
+                    style={{
+                      backgroundImage: `url("${src}")`,
+                      backgroundSize: "4000% 100%",
+                      backgroundPosition: side,
+                    }}
+                  />
+                ))}
+                {/* The whole image is visible on top, with nothing stretched */}
+                <img
+                  decoding="async"
+                  className="relative h-full w-full object-contain"
+                  src={src}
+                  alt={`${project.title} preview ${idx + 1}`}
+                />
+              </div>
               <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="caption pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between px-6 pb-6 text-white md:px-12 md:pb-8">
                 <span className="text-[1rem]">{project.title}</span>
