@@ -2,95 +2,89 @@
 import gsap from "@/libs/gsap";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
+import { projects } from "@/data/projects";
 
 const STRIP_COUNT = 16;
 const OVERLAY_ID = "page-transition-overlay";
 const ROUTE_TIMEOUT_MS = 5000;
+const PAGES = { "/": "Home", "/about": "About", "/contact": "Contact" };
 
 let isTransitioning = false;
 let activeRafId = 0;
 let activeTimerId = 0;
 
 const clearPendingTimers = () => {
-  if (activeRafId) {
-    cancelAnimationFrame(activeRafId);
-    activeRafId = 0;
-  }
-  if (activeTimerId) {
-    clearTimeout(activeTimerId);
-    activeTimerId = 0;
-  }
+  cancelAnimationFrame(activeRafId);
+  clearTimeout(activeTimerId);
+  activeRafId = 0;
+  activeTimerId = 0;
 };
 
-const removeOverlay = () => {
-  if (typeof document === "undefined") return;
-  const el = document.getElementById(OVERLAY_ID);
-  if (el) el.remove();
+const removeOverlay = () => document.getElementById(OVERLAY_ID)?.remove();
+
+const nameFor = (path) =>
+  PAGES[path] ?? projects.find((p) => path === `/project/${p.slug}`)?.title ?? "";
+
+const el = (parent, css, text = "") => {
+  const node = document.createElement("div");
+  node.style.cssText = css;
+  node.textContent = text;
+  parent.appendChild(node);
+  return node;
 };
 
-const createStrips = () => {
-  // Make sure no stale overlay is left over from a previous transition
+const createOverlay = (label) => {
   removeOverlay();
 
-  const overlay = document.createElement("div");
+  const overlay = el(document.body, "position:fixed;inset:0;z-index:9999;pointer-events:none;display:flex;");
   overlay.id = OVERLAY_ID;
-  overlay.style.cssText = `
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    display: flex;
-  `;
+  overlay.setAttribute("aria-hidden", "true");
 
-  for (let i = 0; i < STRIP_COUNT; i++) {
-    const strip = document.createElement("div");
-    strip.style.cssText = `
-      flex: 1;
-      height: 100%;
-      background-color: #010101;
-      transform: scaleY(0);
-      transform-origin: bottom;
-    `;
-    overlay.appendChild(strip);
-  }
+  // Your original strips
+  const strips = Array.from({ length: STRIP_COUNT }, () =>
+    el(overlay, "flex:1;height:100%;background-color:#010101;transform:scaleY(0);transform-origin:bottom;")
+  );
 
-  document.body.appendChild(overlay);
-  return overlay;
+  // The page name sits above the strips, split into letters
+  const mask = el(overlay, "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 1rem;");
+  const title = el(
+    mask,
+    "display:flex;flex-wrap:wrap;justify-content:center;column-gap:0.25em;color:#fff;font-family:var(--font-inter),sans-serif;font-size:clamp(2.5rem,7vw,6rem);font-weight:500;letter-spacing:-0.04em;line-height:1.2;"
+  );
+  const letters = label.split(" ").flatMap((word) => {
+    // Each word clips its own letters and never breaks in the middle
+    const box = el(title, "display:flex;overflow:hidden;padding:0.08em 0.04em;");
+    return [...word].map((char) => el(box, "will-change:transform,opacity;", char));
+  });
+  gsap.set(letters, { yPercent: 110, opacity: 0 });
+
+  return { strips, letters };
 };
 
-const revealStrips = (strips) => {
+const revealStrips = ({ strips, letters }) => {
   clearPendingTimers();
 
   // Flip the origin instantly (don't tween it)
   gsap.set(strips, { transformOrigin: "top" });
 
-  // Reveal the new page (strips collapse toward the top)
-  gsap.to(strips, {
-    scaleY: 0,
-    duration: 0.7,
-    ease: "power3.inOut",
-    delay: 0.08,
-    stagger: {
-      each: 0.06,
-      from: "edges",
-    },
-    onComplete: () => {
-      removeOverlay();
-      isTransitioning = false;
-    },
-  });
+  gsap
+    .timeline({
+      onComplete: () => {
+        removeOverlay();
+        isTransitioning = false;
+      },
+    })
+    // The name glides out first
+    .to(letters, { yPercent: -110, opacity: 0, duration: 0.55, ease: "power3.in", stagger: { amount: 0.18 }, force3D: true })
+    // Then your strips collapse toward the top
+    .to(strips, { scaleY: 0, duration: 0.8, ease: "power3.inOut", stagger: { each: 0.05, from: "edges" } }, "-=0.15");
 };
 
 const waitForRouteCommit = (targetPath, prevMain, onReady) => {
   // Wait until Next.js commits the new URL AND mounts the new route's <main>
-  // (so suspended <Suspense fallback={null}> shells never reveal a blank screen).
   const check = () => {
     const nextMain = document.querySelector("main");
-    if (
-      window.location.pathname === targetPath &&
-      nextMain &&
-      nextMain !== prevMain
-    ) {
+    if (window.location.pathname === targetPath && nextMain && nextMain !== prevMain) {
       activeRafId = requestAnimationFrame(() => {
         activeRafId = requestAnimationFrame(onReady);
       });
@@ -118,6 +112,7 @@ const useViewTransition = () => {
     (href) => {
       // Ignore clicks while a transition is already running
       if (isTransitioning) return;
+
       isTransitioning = true;
       clearPendingTimers();
 
@@ -125,31 +120,40 @@ const useViewTransition = () => {
       const alreadyOnRoute = window.location.pathname === targetPath;
 
       // Start fetching the target route immediately while the curtain closes
-      if (!alreadyOnRoute) {
-        router.prefetch(href);
-      }
+      if (!alreadyOnRoute) router.prefetch(href);
 
-      const overlay = createStrips();
-      const strips = Array.from(overlay.children);
+      const parts = createOverlay(nameFor(targetPath));
 
       // Cover the screen (strips grow upward from the bottom)
-      gsap.to(strips, {
+      gsap.to(parts.strips, {
         scaleY: 1,
         duration: 0.58,
         ease: "power3.inOut",
-        stagger: {
-          each: 0.06,
-          from: "edges",
-        },
+        stagger: { each: 0.06, from: "edges" },
         onComplete: () => {
-          if (alreadyOnRoute) {
-            revealStrips(strips);
-            return;
-          }
+          // The screen is fully black now: bring in the name
+          const nameShown = new Promise((resolve) => {
+            gsap.to(parts.letters, {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.9,
+              ease: "expo.out",
+              stagger: { amount: 0.3 },
+              force3D: true,
+              // short pause so the name can be read
+              onComplete: () => gsap.delayedCall(0.2, resolve),
+            });
+          });
 
-          const prevMain = document.querySelector("main");
-          router.push(href);
-          waitForRouteCommit(targetPath, prevMain, () => revealStrips(strips));
+          // Load the next page behind the black screen at the same time
+          const routeReady = new Promise((resolve) => {
+            if (alreadyOnRoute) return resolve();
+            const prevMain = document.querySelector("main");
+            router.push(href);
+            waitForRouteCommit(targetPath, prevMain, resolve);
+          });
+
+          Promise.all([nameShown, routeReady]).then(() => revealStrips(parts));
         },
       });
     },
