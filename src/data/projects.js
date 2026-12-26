@@ -17,6 +17,8 @@ export const projects = [
       "/projects/snitch/gallery-2-checkout.webp",
       "/projects/snitch/gallery-3-products.webp",
       "/projects/snitch/gallery-4-variants.webp",
+      "/projects/snitch/gallery-5-product-detail.webp",
+      "/projects/snitch/gallery-6-login.webp",
     ],
     tags: [
       "React",
